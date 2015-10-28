@@ -1,4 +1,5 @@
 #include <systemc.h>
+#include <cassert>
 #include "full_adder.hpp"
 
 int sc_main(int argc, char* argv[]) {
@@ -53,28 +54,32 @@ int sc_main(int argc, char* argv[]) {
     
     // launch gtkwave to see the output waveforms (you need to have it installed on your OS)
     //system("gtkwave wave.vcd");           
-    
-    
-    /* Some tests */
-    if (A0 == '0' && B0 == '0' && CIN0 == '0')
-        if(S0 == '0' && COUT0 == '0')
-            return 0;
-        else return 1;
 
-    if (A0 == '0' && B0 == '1' && CIN0 == '0')
-        if(S0 == '1' && COUT0 == '0')
-	    return 0;
-	else return 1;
-	
-    if (A0 == '1' && B0 == '0' && CIN0 == '1')
-        if(S0 == '0' && COUT0 == '1')
-	    return 0;
-	else return 1;
-	
-    if (A0 == '1' && B0 == '1' && CIN0 == '1')
-        if(S0 == '1' && COUT0 == '1')
-	    return 0;
-	else return 1;
-	
-} 
  
+    /* Some tests */
+    if(A0 == '0' && B0 == '0' && CIN0 == '0')
+        assert(S0 == '0' && COUT0 == '0');
+
+    if(A0 == '0' && B0 == '0' && CIN0 == '1')
+        assert(S0 == '1' && COUT0 == '0');
+
+    if(A0 == '0' && B0 == '1' && CIN0 == '0')
+        assert(S0 == '1' && COUT0 == '0');
+
+    if(A0 == '0' && B0 == '1' && CIN0 == '1')
+        assert(S0 == '0' && COUT0 == '1');
+
+    if(A0 == '1' && B0 == '0' && CIN0 == '0')
+        assert(S0 == '1' && COUT0 == '0');
+
+    if(A0 == '1' && B0 == '0' && CIN0 == '1')
+        assert(S0 == '0' && COUT0 == '1');
+
+    if(A0 == '1' && B0 == '1' && CIN0 == '0')
+        assert(S0 == '0' && COUT0 == '1');
+
+    if(A0 == '1' && B0 == '1' && CIN0 == '1')
+        assert(S0 == '1' && COUT0 == '1');
+
+}
+
