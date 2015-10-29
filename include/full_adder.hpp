@@ -5,7 +5,7 @@
 
 SC_MODULE(full_adder) {
     sc_in < sc_logic > A, B, CIN;
-    sc_out < sc_logic > S, COUT;
+    sc_out < sc_logic > Y, COUT;
   
     void sum();
   
@@ -14,4 +14,5 @@ SC_MODULE(full_adder) {
         sensitive << A << B << CIN;
     }
 };
+
 #endif
