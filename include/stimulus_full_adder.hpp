@@ -11,6 +11,11 @@ SC_MODULE(stimulus_full_adder) {
         
         A.write(SC_LOGIC_0);
         B.write(SC_LOGIC_0);
+        CIN.write(SC_LOGIC_0);
+        wait();
+      
+        A.write(SC_LOGIC_0);
+        B.write(SC_LOGIC_0);
         CIN.write(SC_LOGIC_1);
         wait();
     
