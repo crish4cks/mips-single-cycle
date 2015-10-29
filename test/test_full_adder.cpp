@@ -1,85 +1,114 @@
 #include <systemc.h>
 #include <cassert>
 #include "full_adder.hpp"
+#include "stimulus_full_adder.hpp"
+#include "checker_full_adder.hpp"
 
 int sc_main(int argc, char* argv[]) {
     
-    // stimulus signals
-    sc_signal< sc_logic > A0, B0, CIN0, S0, COUT0;
+    // Stimulus signals
+    sc_signal< sc_logic > Asig, Bsig, CINsig, Ysig, COUTsig;
+    sc_clock TestCLK("TestClock", 100, SC_NS, 0.5, 10, SC_NS);
     
-    // check 
-    if(argc != 4)
-        return 1;
-    else {
-        A0 = sc_logic(argv[1][0]);
-        B0 = sc_logic(argv[2][0]);
-        CIN0 = sc_logic(argv[3][0]);
-    }
-     
+    // Instatiate the stimulus generator
+    stimulus_full_adder stim("StimGen");
     
-    // instantiate the Device Under Test (default constructor)
-    full_adder DUT("full_adder");           
+    // Assign signals
+    stim.CLK(TestCLK);
+    stim.A(Asig);
+    stim.B(Bsig);
+    stim.CIN(CINsig);
+    
+    
+    // Instantiate the Device Under Test (default constructor)
+    full_adder DUT("FullAdder");           
                    
-    // assign signals
-    DUT.A(A0);                             
-    DUT.B(B0);
-    DUT.CIN(CIN0);
-    DUT.S(S0);
-    DUT.COUT(COUT0);
-
-    
-    /* Only for graphic simulation */
-    sc_trace_file *fp;          
-    
-    // create (and open in write mode) a .vcd file
-    fp = sc_create_vcd_trace_file("wave");  
-    
-    // set tracing resolution
-    fp->set_time_unit(100, SC_PS);          
-    
-    // add signals to trace file
-    sc_trace(fp, A0, "A");                  
-    sc_trace(fp, B0, "B");
-    sc_trace(fp, CIN0, "CIN");
-    sc_trace(fp, S0, "S");
-    sc_trace(fp, COUT0, "COUT");
+    // Assign signals
+    DUT.A(Asig);                             
+    DUT.B(Bsig);
+    DUT.CIN(CINsig);
+    DUT.Y(Ysig);
+    DUT.COUT(COUTsig);
     
     
-    // run simulation
-    sc_start(100, SC_NS); 
-
+    // Instatiate the checker
+    checker_full_adder chk("Checker");
     
-    // close the .vcd file
-    sc_close_vcd_trace_file(fp);
+    // Assign signals
+    chk.CLK(TestCLK);
+    chk.A(Asig);                             
+    chk.B(Bsig);
+    chk.CIN(CINsig);
+    chk.Y(Ysig);
+    chk.COUT(COUTsig);
     
-    // launch gtkwave to see the output waveforms (you need to have it installed on your OS)
-    //system("gtkwave wave.vcd");           
+    
+    // Check the number of arguments passed
+    if(argc != 4) {
+      
+        // Only for graphic simulation
+        sc_trace_file *fp;          
+    
+        // Create (and open in write mode) a .vcd file
+        fp = sc_create_vcd_trace_file("full_adder");  
+    
+        // Set tracing resolution
+        fp->set_time_unit(1, SC_NS);          
+    
+        // Add signals to trace file
+	sc_trace(fp, TestCLK, "CLK");
+        sc_trace(fp, Asig, "A");                  
+        sc_trace(fp, Bsig, "B");
+        sc_trace(fp, CINsig, "CIN");
+        sc_trace(fp, Ysig, "Y");
+        sc_trace(fp, COUTsig, "COUT");
+        
+        // Run simulation	
+        sc_start();
+	//sc_start(100, SC_NS); 
+    
+        // Close the .vcd file
+        sc_close_vcd_trace_file(fp);
+    
+        // Launch gtkwave to see the output waveforms (you need to have it installed on your OS)
+        //system("gtkwave wave.vcd");        
 
- 
-    /* Some tests */
-    if(A0 == '0' && B0 == '0' && CIN0 == '0')
-        assert(S0 == '0' && COUT0 == '0');
+    }  
+    else {
+      
+        // Take the inputs from command line
+        Asig = sc_logic(argv[1][0]);
+        Bsig = sc_logic(argv[2][0]);
+        CINsig = sc_logic(argv[3][0]);  
+	
+	// Perform tests
+        if(Asig == '0' && Bsig == '0' && CINsig == '0')
+            assert(Ysig == '0' && COUTsig == '0');
 
-    if(A0 == '0' && B0 == '0' && CIN0 == '1')
-        assert(S0 == '1' && COUT0 == '0');
+        if(Asig == '0' && Bsig == '0' && CINsig == '1')
+            assert(Ysig == '1' && COUTsig == '0');
 
-    if(A0 == '0' && B0 == '1' && CIN0 == '0')
-        assert(S0 == '1' && COUT0 == '0');
+        if(Asig == '0' && Bsig == '1' && CINsig == '0')
+            assert(Ysig == '1' && COUTsig == '0');
 
-    if(A0 == '0' && B0 == '1' && CIN0 == '1')
-        assert(S0 == '0' && COUT0 == '1');
+        if(Asig == '0' && Bsig == '1' && CINsig == '1')
+            assert(Ysig == '0' && COUTsig == '1');
 
-    if(A0 == '1' && B0 == '0' && CIN0 == '0')
-        assert(S0 == '1' && COUT0 == '0');
+        if(Asig == '1' && Bsig == '0' && CINsig == '0')
+            assert(Ysig == '1' && COUTsig == '0');
 
-    if(A0 == '1' && B0 == '0' && CIN0 == '1')
-        assert(S0 == '0' && COUT0 == '1');
+        if(Asig == '1' && Bsig == '0' && CINsig == '1')
+            assert(Ysig == '0' && COUTsig == '1');
 
-    if(A0 == '1' && B0 == '1' && CIN0 == '0')
-        assert(S0 == '0' && COUT0 == '1');
+        if(Asig == '1' && Bsig == '1' && CINsig == '0')
+            assert(Ysig == '0' && COUTsig == '1');
 
-    if(A0 == '1' && B0 == '1' && CIN0 == '1')
-        assert(S0 == '1' && COUT0 == '1');
+        if(Asig == '1' && Bsig == '1' && CINsig == '1')
+            assert(Ysig == '1' && COUTsig == '1');  
+              
+    }           
 
+    return 0;
+    
 }
 
