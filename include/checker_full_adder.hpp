@@ -22,19 +22,20 @@ SC_MODULE(checker_full_adder) {
 	cout << setw(5) << "COUT" << endl;
         
 	while(true) {
+	    wait(); // wait one clock cycle
 	    cout << setw(7) << sc_time_stamp();  
 	    cout << setw(5) << A.read();
 	    cout << setw(5) << B.read();
 	    cout << setw(5) << CIN.read();
 	    cout << setw(5) << Y.read();
-	    cout << setw(5) << COUT.read() << endl;
-	    wait();
+	    cout << setw(5) << COUT.read() << endl;	    
         }
     }
     
     SC_CTOR(checker_full_adder) {
         SC_THREAD(check);
 	sensitive << CLK.pos();
+	dont_initialize();
     }
     
   
