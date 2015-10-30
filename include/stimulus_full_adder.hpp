@@ -55,6 +55,7 @@ SC_MODULE(stimulus_full_adder) {
     SC_CTOR(stimulus_full_adder) {
         SC_THREAD(StimulusGenerator);
         sensitive << CLK.pos();
+	dont_initialize();
     }
 };
 
