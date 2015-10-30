@@ -8,7 +8,7 @@ int sc_main(int argc, char* argv[]) {
     
     // Stimulus signals
     sc_signal< sc_logic > Asig, Bsig, CINsig, Ysig, COUTsig;
-    sc_clock TestCLK("TestClock", 100, SC_NS, 0.5, 10, SC_NS);
+    sc_clock TestCLK("TestClock", 100, SC_NS, 0.5, 0, SC_NS);
     
     // Instatiate the stimulus generator
     stimulus_full_adder stim("StimGen");
