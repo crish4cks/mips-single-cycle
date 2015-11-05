@@ -1,5 +1,5 @@
-#ifndef STIMULUS_FULL_ADDER
-#define STIMULUS_FULL_ADDER
+#ifndef STIMULUS_FULL_ADDER_HPP
+#define STIMULUS_FULL_ADDER_HPP
 
 #include "systemc.h"
 
