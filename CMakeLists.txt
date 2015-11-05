@@ -12,12 +12,22 @@ target_link_libraries(test_full_adder full_adder systemc)
 
 enable_testing()
 
-# Full adder tests
-add_test(Test[1] test_full_adder 0 0 0)
-add_test(Test[2] test_full_adder 0 0 1)
-add_test(Test[3] test_full_adder 0 1 0)
-add_test(Test[4] test_full_adder 0 1 1)
-add_test(Test[5] test_full_adder 1 0 0)
-add_test(Test[6] test_full_adder 1 0 1)
-add_test(Test[7] test_full_adder 1 1 0)
-add_test(Test[8] test_full_adder 1 1 1)
+# Tests for or_gate  
+add_test(or_gate[1] test_or_gate 000)
+add_test(or_gate[2] test_or_gate 001)
+add_test(or_gate[3] test_or_gate 010)
+add_test(or_gate[4] test_or_gate 011)
+add_test(or_gate[5] test_or_gate 100)
+add_test(or_gate[6] test_or_gate 101)
+add_test(or_gate[7] test_or_gate 110)
+add_test(or_gate[8] test_or_gate 111)
+
+# Tests for full_adder
+add_test(full_adder[1] test_full_adder 0 0 0)
+add_test(full_adder[2] test_full_adder 0 0 1)
+add_test(full_adder[3] test_full_adder 0 1 0)
+add_test(full_adder[4] test_full_adder 0 1 1)
+add_test(full_adder[5] test_full_adder 1 0 0)
+add_test(full_adder[6] test_full_adder 1 0 1)
+add_test(full_adder[7] test_full_adder 1 1 0)
+add_test(full_adder[8] test_full_adder 1 1 1)
