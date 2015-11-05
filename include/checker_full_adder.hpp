@@ -1,5 +1,5 @@
-#ifndef CHECKER_FULL_ADDER
-#define CHECKER_FULL_ADDER
+#ifndef CHECKER_FULL_ADDER_HPP
+#define CHECKER_FULL_ADDER_HPP
 
 #include <iostream>
 #include <iomanip>
