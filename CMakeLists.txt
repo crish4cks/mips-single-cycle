@@ -2,10 +2,12 @@ cmake_minimum_required (VERSION 2.6)
 
 include_directories ("include")
 
-add_library (full_adder "src/full_adder.cpp")
+add_library(full_adder "src/full_adder.cpp")
 
-add_executable (test_full_adder "test/test_full_adder.cpp")
+add_executable(test_or_gate "test/test_or_gate.cpp")
+add_executable(test_full_adder "test/test_full_adder.cpp")
 
+target_link_libraries(test_or_gate systemc)
 target_link_libraries(test_full_adder full_adder systemc)
 
 enable_testing()
