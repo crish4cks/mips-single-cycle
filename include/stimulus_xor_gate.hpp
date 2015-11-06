@@ -7,7 +7,7 @@ SC_MODULE(stimulus_xor_gate) {
     sc_out< sc_lv<3> > A;
     sc_in<bool> CLK;
 
-    void StimulusGeneratxor() {
+    void StimulusGenerator() {
         
         A.write("000");
         wait();
@@ -37,7 +37,7 @@ SC_MODULE(stimulus_xor_gate) {
     }
   
     SC_CTOR(stimulus_xor_gate) {
-        SC_THREAD(StimulusGeneratxor);
+        SC_THREAD(StimulusGenerator);
         sensitive << CLK.pos();
 	dont_initialize();
     }
