@@ -1,5 +1,4 @@
 #include <systemc.h>
-#include <cassert>
 #include "xor_gate.hpp"
 #include "stimulus_xor_gate.hpp"
 #include "checker_xor_gate.hpp"
@@ -11,13 +10,6 @@ int sc_main(int argc, char* argv[]) {
     sc_signal<sc_logic> Ysig;
     sc_clock TestCLK("TestClock", 100, SC_NS, 0.5, 0, SC_NS);
     
-    // Instatiate the stimulus generator
-    stimulus_xor_gate stim("StimGen");
-    
-    // Assign signals
-    stim.CLK(TestCLK);
-    stim.A(Asig);
-    
     
     // Instantiate the Device Under Test (default constructor)
     xor_gate<3> DUT("XorGate");           
@@ -27,18 +19,25 @@ int sc_main(int argc, char* argv[]) {
     DUT.Y(Ysig);
     
     
-    // Instatiate the checker
-    checker_xor_gate chk("Checker");
-    
-    // Assign signals
-    chk.CLK(TestCLK);
-    chk.A(Asig);                             
-    chk.Y(Ysig);
-    
-    
     // Check the number of arguments passed
     if(argc != 2) {
       
+        // Instatiate the stimulus generator
+        stimulus_xor_gate stim("StimGen");
+    
+        // Assign signals
+        stim.CLK(TestCLK);
+        stim.A(Asig);
+      
+	// Instatiate the checker
+        checker_xor_gate chk("Checker");
+    
+        // Assign signals
+        chk.CLK(TestCLK);
+        chk.A(Asig);                             
+        chk.Y(Ysig);
+    
+	
         // Only for graphic simulation
         sc_trace_file *fp;          
     
@@ -67,33 +66,36 @@ int sc_main(int argc, char* argv[]) {
     else {
       
         // Take the inputs from command line
-        Asig = sc_lv<3>(argv[1]);
+        Asig = argv[1];
 	
 	
-	// Perform tests
+	// Perform tests with cmake
+	
+	sc_start(1, SC_NS);
+	
         if(Asig.read() == "000")
-            assert(Ysig == '0');
+            return !(Ysig.read() == '0');
 
 	if(Asig.read() == "001")
-            assert(Ysig == '1');
+            return !(Ysig.read() == '1');
 	
 	if(Asig.read() == "010")
-            assert(Ysig == '1');
+            return !(Ysig.read() == '1');
 	
 	if(Asig.read() == "011")
-            assert(Ysig == '0');
+            return !(Ysig.read() == '0');
 	
 	if(Asig.read() == "100")
-            assert(Ysig == '1');
+            return! (Ysig.read() == '1');
 	
 	if(Asig.read() == "101")
-            assert(Ysig == '0');
+            return !(Ysig.read() == '0');
           
         if(Asig.read() == "110")
-            assert(Ysig == '0');
+            return !(Ysig.read() == '0');
 	
 	if(Asig.read() == "111")
-            assert(Ysig == '0');
+            return !(Ysig.read() == '1');
 	
     }           
 
