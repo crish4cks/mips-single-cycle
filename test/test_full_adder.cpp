@@ -1,5 +1,4 @@
 #include <systemc.h>
-#include <cassert>
 #include "full_adder.hpp"
 #include "stimulus_full_adder.hpp"
 #include "checker_full_adder.hpp"
@@ -9,15 +8,6 @@ int sc_main(int argc, char* argv[]) {
     // Stimulus signals
     sc_signal< sc_logic > Asig, Bsig, CINsig, Ysig, COUTsig;
     sc_clock TestCLK("TestClock", 100, SC_NS, 0.5, 0, SC_NS);
-    
-    // Instatiate the stimulus generator
-    stimulus_full_adder stim("StimGen");
-    
-    // Assign signals
-    stim.CLK(TestCLK);
-    stim.A(Asig);
-    stim.B(Bsig);
-    stim.CIN(CINsig);
     
     
     // Instantiate the Device Under Test (default constructor)
@@ -31,21 +21,31 @@ int sc_main(int argc, char* argv[]) {
     DUT.COUT(COUTsig);
     
     
-    // Instatiate the checker
-    checker_full_adder chk("Checker");
-    
-    // Assign signals
-    chk.CLK(TestCLK);
-    chk.A(Asig);                             
-    chk.B(Bsig);
-    chk.CIN(CINsig);
-    chk.Y(Ysig);
-    chk.COUT(COUTsig);
-    
-    
     // Check the number of arguments passed
     if(argc != 4) {
+        
+        // Instatiate the stimulus generator
+        stimulus_full_adder stim("StimGen");
+    
+        // Assign signals
+        stim.CLK(TestCLK);
+        stim.A(Asig);
+        stim.B(Bsig);
+        stim.CIN(CINsig);
       
+	
+	// Instatiate the checker
+        checker_full_adder chk("Checker");
+    
+        // Assign signals
+        chk.CLK(TestCLK);
+        chk.A(Asig);                             
+        chk.B(Bsig);
+        chk.CIN(CINsig);
+        chk.Y(Ysig);
+        chk.COUT(COUTsig);
+	
+	
         // Only for graphic simulation
         sc_trace_file *fp;          
     
@@ -77,34 +77,39 @@ int sc_main(int argc, char* argv[]) {
     else {
       
         // Take the inputs from command line
+        
         Asig = sc_logic(argv[1][0]);
         Bsig = sc_logic(argv[2][0]);
         CINsig = sc_logic(argv[3][0]);  
 	
-	// Perform tests
-        if(Asig == '0' && Bsig == '0' && CINsig == '0')
-            assert(Ysig == '0' && COUTsig == '0');
+	
+	// Perform tests with cmake
+	
+	sc_start(1, SC_NS);
+	
+        if(Asig.read() == '0' && Bsig.read() == '0' && CINsig.read() == '0')
+	    return !(Ysig.read() == '0' && COUTsig.read() == '0');
 
-        if(Asig == '0' && Bsig == '0' && CINsig == '1')
-            assert(Ysig == '1' && COUTsig == '0');
+        if(Asig.read() == '0' && Bsig.read() == '0' && CINsig.read() == '1')
+            return !(Ysig.read() == '1' && COUTsig.read() == '0');
 
-        if(Asig == '0' && Bsig == '1' && CINsig == '0')
-            assert(Ysig == '1' && COUTsig == '0');
+        if(Asig.read() == '0' && Bsig.read() == '1' && CINsig.read() == '0')
+            return !(Ysig.read() == '1' && COUTsig.read() == '0');
 
-        if(Asig == '0' && Bsig == '1' && CINsig == '1')
-            assert(Ysig == '0' && COUTsig == '1');
+        if(Asig.read() == '0' && Bsig.read() == '1' && CINsig.read() == '1')
+            return !(Ysig.read() == '0' && COUTsig.read() == '1');
 
-        if(Asig == '1' && Bsig == '0' && CINsig == '0')
-            assert(Ysig == '1' && COUTsig == '0');
+        if(Asig.read() == '1' && Bsig.read() == '0' && CINsig.read() == '0')
+            return !(Ysig.read() == '1' && COUTsig.read() == '0');
 
-        if(Asig == '1' && Bsig == '0' && CINsig == '1')
-            assert(Ysig == '0' && COUTsig == '1');
+        if(Asig.read() == '1' && Bsig.read() == '0' && CINsig.read() == '1')
+            return !(Ysig.read() == '0' && COUTsig.read() == '1');
 
-        if(Asig == '1' && Bsig == '1' && CINsig == '0')
-            assert(Ysig == '0' && COUTsig == '1');
+        if(Asig.read() == '1' && Bsig.read() == '1' && CINsig.read() == '0')
+            return !(Ysig.read() == '0' && COUTsig.read() == '1');
 
-        if(Asig == '1' && Bsig == '1' && CINsig == '1')
-            assert(Ysig == '1' && COUTsig == '1');  
+        if(Asig.read() == '1' && Bsig.read() == '1' && CINsig.read() == '1')
+            return !(Ysig.read() == '1' && COUTsig.read() == '1');  
               
     }           
 
