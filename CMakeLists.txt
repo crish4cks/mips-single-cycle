@@ -4,11 +4,13 @@ include_directories ("include")
 
 add_library(full_adder "src/full_adder.cpp")
 
+add_executable(tb_not_gate "test/tb_not_gate.cpp")
 add_executable(tb_and_gate "test/tb_and_gate.cpp")
 add_executable(tb_or_gate "test/tb_or_gate.cpp")
 add_executable(tb_xor_gate "test/tb_xor_gate.cpp")
 add_executable(tb_full_adder "test/tb_full_adder.cpp")
 
+target_link_libraries(tb_not_gate systemc)
 target_link_libraries(tb_and_gate systemc)
 target_link_libraries(tb_or_gate systemc)
 target_link_libraries(tb_xor_gate systemc)
@@ -16,6 +18,9 @@ target_link_libraries(tb_full_adder full_adder systemc)
 
 enable_testing()
 
+# Tests for not_gate  
+add_test(not_gate[1] tb_not_gate 1)
+add_test(not_gate[2] tb_not_gate 0)
 
 # Tests for and_gate  
 add_test(and_gate[1] tb_and_gate 000)
