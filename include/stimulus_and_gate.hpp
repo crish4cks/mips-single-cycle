@@ -7,7 +7,7 @@ SC_MODULE(stimulus_and_gate) {
     sc_out< sc_lv<3> > A;
     sc_in<bool> CLK;
 
-    void StimulusGeneratand() {
+    void StimulusGenerator() {
         
         A.write("000");
         wait();
@@ -37,7 +37,7 @@ SC_MODULE(stimulus_and_gate) {
     }
   
     SC_CTOR(stimulus_and_gate) {
-        SC_THREAD(StimulusGeneratand);
+        SC_THREAD(StimulusGenerator);
         sensitive << CLK.pos();
 	dont_initialize();
     }
