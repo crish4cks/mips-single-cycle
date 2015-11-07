@@ -75,7 +75,7 @@ int sc_main(int argc, char* argv[]) {
       
         // Take the inputs from command line
         Asig.write(argv[1]);
-	SELsig.write(argv[1]);
+	SELsig.write(argv[2]);
 	
 	
 	// Perform tests with cmake
