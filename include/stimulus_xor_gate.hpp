@@ -1,5 +1,5 @@
-#ifndef STIMULUS_OR_GATE_HPP
-#define STIMULUS_OR_GATE_HPP
+#ifndef STIMULUS_XOR_GATE_HPP
+#define STIMULUS_XOR_GATE_HPP
 
 #include "systemc.h"
 

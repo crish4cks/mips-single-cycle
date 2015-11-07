@@ -1,5 +1,5 @@
-#ifndef CHECKER_OR_GATE_HPP
-#define CHECKER_OR_GATE_HPP
+#ifndef CHECKER_XOR_GATE_HPP
+#define CHECKER_XOR_GATE_HPP
 
 #include <iostream>
 #include <iomanip>
