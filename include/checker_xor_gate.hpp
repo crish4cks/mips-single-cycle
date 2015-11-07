@@ -16,8 +16,8 @@ SC_MODULE(checker_xor_gate) {
     void check() {
       
         cout << setw(7) << "Time";  
-	cout << setw(7) << "A";
-	cout << setw(5) << "Y" << endl;
+	cout << setw(5) << "A";
+	cout << setw(7) << "Y" << endl;
         
 	while(true) {
 	    wait(); // wait one clock cycle

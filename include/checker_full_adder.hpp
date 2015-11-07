@@ -17,9 +17,9 @@ SC_MODULE(checker_full_adder) {
         cout << setw(7) << "Time";  
 	cout << setw(5) << "A";
 	cout << setw(5) << "B";
-	cout << setw(5) << "CIN";
-	cout << setw(5) << "Y";
-	cout << setw(5) << "COUT" << endl;
+	cout << setw(7) << "CIN";
+	cout << setw(3) << "Y";
+	cout << setw(8) << "COUT" << endl;
         
 	while(true) {
 	    wait(); // wait one clock cycle
