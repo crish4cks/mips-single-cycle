@@ -66,7 +66,7 @@ int sc_main(int argc, char* argv[]) {
     else {
       
         // Take the inputs from command line
-        Asig = argv[1];
+        Asig.write(argv[1]);
 	
 	
 	// Perform tests with cmake

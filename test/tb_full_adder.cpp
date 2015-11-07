@@ -78,9 +78,9 @@ int sc_main(int argc, char* argv[]) {
       
         // Take the inputs from command line
         
-        Asig = sc_logic(argv[1][0]);
-        Bsig = sc_logic(argv[2][0]);
-        CINsig = sc_logic(argv[3][0]);  
+        Asig.write(sc_logic(argv[1][0]));
+        Bsig.write(sc_logic(argv[2][0]));
+        CINsig.write(sc_logic(argv[3][0]));  
 	
 	
 	// Perform tests with cmake
