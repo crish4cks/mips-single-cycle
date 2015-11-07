@@ -1,4 +1,3 @@
-#include <systemc.h>
 #include "or_gate.hpp"
 #include "stimulus_or_gate.hpp"
 #include "checker_or_gate.hpp"

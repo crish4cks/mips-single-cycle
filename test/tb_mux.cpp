@@ -1,4 +1,3 @@
-#include <systemc.h>
 #include "mux.hpp"
 #include "stimulus_mux.hpp"
 #include "checker_mux.hpp"

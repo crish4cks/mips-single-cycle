@@ -1,4 +1,3 @@
-#include <systemc.h>
 #include "xor_gate.hpp"
 #include "stimulus_xor_gate.hpp"
 #include "checker_xor_gate.hpp"

@@ -1,4 +1,3 @@
-#include <systemc.h>
 #include "full_adder.hpp"
 #include "stimulus_full_adder.hpp"
 #include "checker_full_adder.hpp"

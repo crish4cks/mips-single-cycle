@@ -1,4 +1,3 @@
-#include <systemc.h>
 #include "not_gate.hpp"
 #include "stimulus_not_gate.hpp"
 #include "checker_not_gate.hpp"
