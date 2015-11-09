@@ -12,9 +12,9 @@
 ### Setup ###
 
 #### How to install the SystemC library ####
-<code>
-bla bla bla
-</code>
+    wget http://accellera.org/images/downloads/standards/systemc/systemc-2.3.1.tgz
+    
+
 
 #### Download, compile and run ####
 
