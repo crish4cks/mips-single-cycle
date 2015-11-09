@@ -4,19 +4,34 @@
 * Version: there's no version, since the project is still incomplete
 
 ### What do you need to compile/run the code ###
+* A Linux distro (i.e. Debian GNU/Linux)
 * a C/C++ compiler (gcc/g++)
 * the [ SystemC library ](http://accellera.org/downloads/standards/systemc)
 * cmake
 * git
+* wget (optional)
 
 ### Setup ###
 
 #### How to install the SystemC library ####
+Download the library:
     wget http://accellera.org/images/downloads/standards/systemc/systemc-2.3.1.tgz
-    
+Unpack:
+    tar -zxvf systemc-2.3.1.tgz
+Build and install:
+    cd systemc-2.3.1
+    mkdir build && cd build
+    ../configure
+    make
+    sudo make install
+    sudo cp -R ../include/* /usr/include
+    sudo cp ../lib-linux64/libsystemc* /usr/lib    
 
 
 #### Download, compile and run ####
+Downlad the stable version:
+    git clone https://curban1@bitbucket.org/curban1/mips-single-cycle.git
+
 
 
 
