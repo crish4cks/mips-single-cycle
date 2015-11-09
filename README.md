@@ -1,6 +1,6 @@
 ### What is this repository for? ###
 
-* A very simple implementation of a MIPS Single Cycle 32 bit architecture
+* A very simple implementation of the MIPS Single Cycle 32 bit architecture
 * Version: there's no version, since the project is still incomplete
 
 ### What do you need to compile/run the code ###
