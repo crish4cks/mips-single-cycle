@@ -33,7 +33,7 @@ Build and install:
     sudo cp ../lib-linux64/libsystemc* /usr/lib    
 
 
-#### Download, compile and run ####
+#### Download, compile and run the code in this repo ####
 Downlad the stable version:
 
     git clone https://curban1@bitbucket.org/curban1/mips-single-cycle.git
