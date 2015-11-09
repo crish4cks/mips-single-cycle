@@ -15,10 +15,15 @@
 
 #### How to install the SystemC library ####
 Download the library:
+
     wget http://accellera.org/images/downloads/standards/systemc/systemc-2.3.1.tgz
+
 Unpack:
+
     tar -zxvf systemc-2.3.1.tgz
+
 Build and install:
+
     cd systemc-2.3.1
     mkdir build && cd build
     ../configure
