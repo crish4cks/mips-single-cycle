@@ -35,6 +35,7 @@ Build and install:
 
 #### Download, compile and run ####
 Downlad the stable version:
+
     git clone https://curban1@bitbucket.org/curban1/mips-single-cycle.git
 
 
