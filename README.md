@@ -38,6 +38,21 @@ Downlad the stable version:
 
     git clone https://curban1@bitbucket.org/curban1/mips-single-cycle.git
 
+Build the sources:
+    
+    cd mips-single-cycle/
+    mkdir build && cd build
+    cmake ..
+    make
+
+Test all the stuff:
+
+    make test
+
+At this point in the current directory (build) you will find some binaries. You can execute each of them by adding ./ before the name of the executable. For example:
+
+    ./tb_mux
+
 
 
 
