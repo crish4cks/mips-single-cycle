@@ -14,7 +14,7 @@
 #### How to install the SystemC library ####
 <code>
 bla bla bla
-<code>
+</code>
 
 #### Download, compile and run ####
 
