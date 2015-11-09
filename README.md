@@ -49,7 +49,7 @@ Test all the stuff:
 
     make test
 
-At this point in the current directory (build) you will find some binaries. You can execute each of them by adding ./ before the name of the executable. For example, suppose you want to run the testbench for the multiplexer:
+At this point in the current directory (build) you will find some binaries. You can execute each of them by adding ./ before the name of the executable. For example, let's suppose you want to run the testbench for the multiplexer:
 
     ./tb_mux
 
