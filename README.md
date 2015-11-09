@@ -4,7 +4,7 @@
 * Version: there's no version, since the project is still incomplete
 
 ### What do you need to compile/run the code ###
-* A Linux distro (i.e. Debian GNU/Linux)
+* A Linux distro (i.e. Debian GNU/Linux x86_64)
 * a C/C++ compiler (gcc/g++)
 * the [ SystemC library ](http://accellera.org/downloads/standards/systemc)
 * cmake
