@@ -8,7 +8,7 @@ using namespace std;
 int sc_main(int argc, char* argv[]) {
   
     string str("");
-    char ch[2];
+    char ch[3];
     
     // Stimulus signals
     sc_signal<sc_logic> Asig[3];
@@ -57,11 +57,11 @@ int sc_main(int argc, char* argv[]) {
     
         // Add signals to trace file
 	sc_trace(fp, TestCLK, "CLK");
-	/*for(unsigned i = 2; i >= 0; i--) {
+	for(int i = 2; i >= 0; i--) {
             sprintf(ch, "%d", i);
-	    sc_trace(fp, Asig[i], "A[" + string(ch) + "]");
-	}*/
-        //sc_trace(fp, Ysig, "Y");
+	    sc_trace(fp, Asig[i], "A(" + string(ch) + ")");
+	}
+        sc_trace(fp, Ysig, "Y");
         
         // Run simulation	
         sc_start();
