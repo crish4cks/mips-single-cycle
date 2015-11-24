@@ -5,16 +5,22 @@
 
 template <unsigned n>
 SC_MODULE(or_gate) {
-    sc_in<sc_lv<n> > A;
+    sc_in<sc_logic> A[n];
     sc_out<sc_logic> Y;
   
     void or_generic() {
-        Y.write( A.read().or_reduce() );
+        for(unsigned i = 0; i < n; i++)
+            if(A[i].read() == '1') {
+	        Y.write(SC_LOGIC_1);
+		return;
+	    }
+	Y.write(SC_LOGIC_0);
     }
   
     SC_CTOR(or_gate) {
         SC_METHOD(or_generic);
-        sensitive << A;
+	for(unsigned i = 0; i < n; i++)
+            sensitive << A[i];
     }
 };
 
