@@ -23,9 +23,8 @@ SC_MODULE(checker_and_gate) {
 	    wait(); // wait one clock cycle
 	    cout << setw(7) << sc_time_stamp();
 	    cout << setw(5);
-	    for(unsigned i = 2; i >= 0; i--)
-	        cout << A[i].read();
-	    //cout << setw(5) << A[2].read() << A[1].read() << A[0].read();
+	    for(int i = 2; i >= 0; i--)
+	        cout << A[i].read();	    
 	    cout << setw(5) << Y.read() << endl;
         }
     }
