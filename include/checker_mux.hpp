@@ -9,12 +9,15 @@ using namespace std;
 
 SC_MODULE(checker_mux) {
     
-    sc_in<sc_lv<128> > A;
-    sc_in<sc_lv<32> > Y;
-    sc_in<sc_lv<2> > SEL;
+    sc_in<sc_logic> A[128];
+    sc_in<sc_logic> Y[32];
+    sc_in<sc_logic> SEL[2];
     sc_in<bool> CLK;
     
     void check() {
+        sc_lv<128> a;
+        sc_lv<32> y;
+        sc_lv<2> sel;
       
         cout << setw(7) << "Time"; 
 	cout << setw(3) << "A";
@@ -24,9 +27,18 @@ SC_MODULE(checker_mux) {
 	while(true) {
 	    wait(); // wait one clock cycle
 	    cout << setw(7) << sc_time_stamp();  
-	    cout << hex << setw(35) << A.read();
-	    cout << hex << setw(3) << SEL.read();
-	    cout << hex << setw(13) << Y.read() << endl;	    
+	    cout << hex << setw(35);
+	    for(unsigned i = 0; i < 128; i++)
+	        a[i] = A[i].read();    
+	    cout << hex << a;
+	    sel[0] = SEL[0].read();
+	    sel[1] = SEL[1].read();
+	    cout << hex << setw(3) << sel;
+	    cout << hex << setw(13); 
+	    for(unsigned i = 0; i < 32; i++)
+	        y[i] = Y[i].read();
+	    cout << hex << y;
+	    cout << endl;	    
         }
     }
     
