@@ -3,6 +3,7 @@ cmake_minimum_required (VERSION 2.6)
 include_directories ("include")
 
 add_library(full_adder "src/full_adder.cpp")
+add_library(alu "src/alu.cpp")
 
 add_executable(tb_not_gate "test/tb_not_gate.cpp")
 add_executable(tb_and_gate "test/tb_and_gate.cpp")
@@ -10,7 +11,7 @@ add_executable(tb_or_gate "test/tb_or_gate.cpp")
 add_executable(tb_xor_gate "test/tb_xor_gate.cpp")
 add_executable(tb_full_adder "test/tb_full_adder.cpp")
 add_executable(tb_mux "test/tb_mux.cpp")
-#add_executable(tb_alu "test/tb_alu.cpp")
+add_executable(tb_alu "test/tb_alu.cpp")
 
 target_link_libraries(tb_not_gate systemc)
 target_link_libraries(tb_and_gate systemc)
@@ -18,7 +19,7 @@ target_link_libraries(tb_or_gate systemc)
 target_link_libraries(tb_xor_gate systemc)
 target_link_libraries(tb_full_adder full_adder systemc)
 target_link_libraries(tb_mux systemc)
-#target_link_libraries(tb_alu full_adder systemc)
+target_link_libraries(tb_alu alu full_adder systemc)
 
 enable_testing()
 
