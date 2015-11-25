@@ -5,7 +5,7 @@
 
 SC_MODULE(stimulus_alu) {
     sc_out<sc_logic> A, B, CIN, LESS, A_INV, B_INV;
-    sc_out<sc_lv<2> > OPERATION;
+    sc_out<sc_logic> OPERATION[2];
     sc_in<bool> CLK;
 
     void StimulusGenerator() {
@@ -16,7 +16,8 @@ SC_MODULE(stimulus_alu) {
 	A_INV.write(SC_LOGIC_0);
         B_INV.write(SC_LOGIC_0);
 	LESS.write(SC_LOGIC_0);
-	OPERATION.write(sc_lv<2>("10"));
+	OPERATION[1].write(SC_LOGIC_1);
+	OPERATION[0].write(SC_LOGIC_0);
         wait();
 	
 	A.write(SC_LOGIC_1);
@@ -25,7 +26,8 @@ SC_MODULE(stimulus_alu) {
 	A_INV.write(SC_LOGIC_0);
         B_INV.write(SC_LOGIC_0);
 	LESS.write(SC_LOGIC_1);
-	OPERATION.write(sc_lv<2>("10"));
+	OPERATION[1].write(SC_LOGIC_1);
+	OPERATION[0].write(SC_LOGIC_0);
         wait();
 	
 	A.write(SC_LOGIC_1);
@@ -34,7 +36,8 @@ SC_MODULE(stimulus_alu) {
 	A_INV.write(SC_LOGIC_0);
         B_INV.write(SC_LOGIC_0);
 	LESS.write(SC_LOGIC_0);
-	OPERATION.write(sc_lv<2>("01"));
+	OPERATION[1].write(SC_LOGIC_0);
+	OPERATION[0].write(SC_LOGIC_1);
         wait();
 	
 	A.write(SC_LOGIC_1);
@@ -43,7 +46,8 @@ SC_MODULE(stimulus_alu) {
 	A_INV.write(SC_LOGIC_0);
         B_INV.write(SC_LOGIC_0);
 	LESS.write(SC_LOGIC_0);
-	OPERATION.write(sc_lv<2>("00"));
+	OPERATION[1].write(SC_LOGIC_0);
+	OPERATION[0].write(SC_LOGIC_0);
         wait();
 	
 	A.write(SC_LOGIC_1);
@@ -52,7 +56,8 @@ SC_MODULE(stimulus_alu) {
 	A_INV.write(SC_LOGIC_0);
         B_INV.write(SC_LOGIC_0);
 	LESS.write(SC_LOGIC_0);
-	OPERATION.write(sc_lv<2>("11"));
+	OPERATION[1].write(SC_LOGIC_1);
+	OPERATION[0].write(SC_LOGIC_1);
         wait();
 	
 	A.write(SC_LOGIC_0);
@@ -61,7 +66,8 @@ SC_MODULE(stimulus_alu) {
 	A_INV.write(SC_LOGIC_0);
         B_INV.write(SC_LOGIC_0);
 	LESS.write(SC_LOGIC_1);
-	OPERATION.write(sc_lv<2>("10"));
+	OPERATION[1].write(SC_LOGIC_1);
+	OPERATION[0].write(SC_LOGIC_0);
         wait();
     
         

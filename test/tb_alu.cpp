@@ -3,10 +3,13 @@
 #include "checker_alu.hpp"
 
 int sc_main(int argc, char* argv[]) {
+  
+    // Suppress zero-time warnings related to numeric conversions
+    sc_report_handler::set_actions(SC_ID_VECTOR_CONTAINS_LOGIC_VALUE_, SC_DO_NOTHING);
     
     // Stimulus signals
     sc_signal<sc_logic> Asig, Bsig, CINsig, LESSsig, A_INVsig, B_INVsig, RESsig, SETsig, COUTsig;
-    sc_signal<sc_lv<2> > OPERATIONsig;
+    sc_signal<sc_logic> OPERATIONsig[2];
     sc_clock TestCLK("TestClock", 100, SC_NS, 0.5, 0, SC_NS);
     
     
@@ -20,7 +23,8 @@ int sc_main(int argc, char* argv[]) {
     DUT.LESS(LESSsig);
     DUT.A_INV(A_INVsig);
     DUT.B_INV(B_INVsig);
-    DUT.OPERATION(OPERATIONsig);
+    DUT.OPERATION[0](OPERATIONsig[0]);
+    DUT.OPERATION[1](OPERATIONsig[1]);
     DUT.RES(RESsig);
     DUT.SET(SETsig);
     DUT.COUT(COUTsig);
@@ -39,7 +43,8 @@ int sc_main(int argc, char* argv[]) {
 	stim.LESS(LESSsig);
         stim.A_INV(A_INVsig);
         stim.B_INV(B_INVsig);
-        stim.OPERATION(OPERATIONsig);
+	stim.OPERATION[0](OPERATIONsig[0]);
+        stim.OPERATION[1](OPERATIONsig[1]);
         stim.CIN(CINsig);
       
 	
@@ -54,7 +59,8 @@ int sc_main(int argc, char* argv[]) {
         chk.LESS(LESSsig);
         chk.A_INV(A_INVsig);
         chk.B_INV(B_INVsig);
-        chk.OPERATION(OPERATIONsig);
+        chk.OPERATION[0](OPERATIONsig[0]);
+        chk.OPERATION[1](OPERATIONsig[1]);
         chk.RES(RESsig);
         chk.SET(SETsig);
         chk.COUT(COUTsig);
@@ -77,7 +83,8 @@ int sc_main(int argc, char* argv[]) {
 	sc_trace(fp, LESSsig, "LESS");
 	sc_trace(fp, A_INVsig, "A_INV");
 	sc_trace(fp, B_INVsig, "B_INV");
-	sc_trace(fp, OPERATIONsig, "OPERATION");
+	sc_trace(fp, OPERATIONsig[1], "OPERATION(1)");
+	sc_trace(fp, OPERATIONsig[0], "OPERATION(0)");
         sc_trace(fp, RESsig, "RES");
 	sc_trace(fp, SETsig, "SET");
         sc_trace(fp, COUTsig, "COUT");
