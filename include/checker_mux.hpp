@@ -37,8 +37,7 @@ SC_MODULE(checker_mux) {
 	    cout << hex << setw(13); 
 	    for(unsigned i = 0; i < 32; i++)
 	        y[i] = Y[i].read();
-	    cout << hex << y;
-	    cout << endl;	    
+	    cout << hex << y << endl; // prints bits from MSB to LSB	    
         }
     }
     
