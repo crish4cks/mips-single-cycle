@@ -10,6 +10,9 @@ int sc_main(int argc, char* argv[]) {
     // Suppress zero-time warnings related to numeric conversions
     sc_report_handler::set_actions(SC_ID_VECTOR_CONTAINS_LOGIC_VALUE_, SC_DO_NOTHING);
     
+    string str("");
+    char ch[3];
+    
     // Stimulus signals
     sc_signal<sc_logic> Asig[128];
     sc_signal<sc_logic> SELsig[2];
@@ -66,8 +69,16 @@ int sc_main(int argc, char* argv[]) {
     
         // Add signals to trace file
 	sc_trace(fp, TestCLK, "CLK");
-        //sc_trace(fp, Asig, "A");                  
-	//sc_trace(fp, SELsig, "SEL");
+	for(int i = 127; i >= 0; i--) {
+            sprintf(ch, "%d", i);
+	    sc_trace(fp, Asig[i], "A(" + string(ch) + ")");
+	}	
+	sc_trace(fp, SELsig[1], "SEL(1)");
+	sc_trace(fp, SELsig[0], "SEL(0)");
+	for(int i = 31; i >= 0; i--) {
+            sprintf(ch, "%d", i);
+	    sc_trace(fp, Ysig[i], "Y(" + string(ch) + ")");
+	}
         //sc_trace(fp, Ysig, "Y");
         
         // Run simulation	
@@ -84,41 +95,74 @@ int sc_main(int argc, char* argv[]) {
     else {
       
         // Take the inputs from command line
-        for(unsigned i = 0; i < 128; i++)
-            Asig[i].write(sc_logic(argv[1][i]));
+        for(int i = 127, j = 0; i >= 0, j < 128; i--, j++)
+            Asig[i].write(sc_logic(argv[1][j]));
 	
-	SELsig[0].write(sc_logic(argv[2][0]));
-	SELsig[1].write(sc_logic(argv[2][1]));
+	SELsig[0].write(sc_logic(argv[2][1]));
+	SELsig[1].write(sc_logic(argv[2][0]));
 	
 	
 	// Perform tests with cmake
 	
 	sc_start(1, SC_NS);
-	/*
-        if(Asig.read() == "00000000000000000000000000001010000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111" 
-	   && SELsig.read() =="01")
-            return !(Ysig.read() == "00000000000000000000000000001100");
+	
+	sc_lv<128> asig = argv[1];
+	sc_lv<2> selsig = argv[2];	
+	
+        if(asig == sc_lv<128>("00000000000000000000000000001010000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111") 
+	   && selsig == sc_lv<2>("01")) {
+	    sc_lv<32> res = "00000000000000000000000000001100";
+            for(unsigned i = 0; i < 32; i++)
+	        if(Ysig[i].read() != res[i])
+		    return 1;  
+            return 0;
+	}
 
-	if(Asig.read() == "00000000000000000000000000001010000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111" 
-	   && SELsig.read() =="00")
-            return !(Ysig.read() == "00000000000000000000000000001111");
+	if(asig == sc_lv<128>("00000000000000000000000000001010000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111") 
+	   && selsig == sc_lv<2>("00")) {
+	    sc_lv<32> res = "00000000000000000000000000001111";
+	    for(unsigned i = 0; i < 32; i++)
+	        if(Ysig[i].read() != res[i])
+		    return 1;  
+            return 0;
+	}
 	    
-	if(Asig.read() == "00000000000000000000000000001010000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111" 
-	   && SELsig.read() =="11")
-            return !(Ysig.read() == "00000000000000000000000000001010");
+	if(asig == sc_lv<128>("00000000000000000000000000001010000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111") 
+	   && selsig == sc_lv<2>("11")) {
+	    sc_lv<32> res = "00000000000000000000000000001010";
+	    for(unsigned i = 0; i < 32; i++)
+	        if(Ysig[i].read() != res[i])
+		    return 1;  
+            return 0;
+	}
 	    
-	if(Asig.read() == "00000000000000000000000000001000000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111" 
-	   && SELsig.read() =="11")
-            return !(Ysig.read() == "00000000000000000000000000001000");
+	if(asig == sc_lv<128>("00000000000000000000000000001000000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111") 
+	   && selsig == sc_lv<2>("11")) {
+	    sc_lv<32> res = "00000000000000000000000000001000";
+	    for(unsigned i = 0; i < 32; i++)
+	        if(Ysig[i].read() != res[i])
+		    return 1;  
+            return 0;
+	}
 	    
-	if(Asig.read() == "00000000000000000000000000001001000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111" 
-	   && SELsig.read() =="11")
-            return !(Ysig.read() == "00000000000000000000000000001001");
+	if(asig == sc_lv<128>("00000000000000000000000000001001000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111") 
+	   && selsig == sc_lv<2>("11")) {
+	    sc_lv<32> res = "00000000000000000000000000001001";
+	    for(unsigned i = 0; i < 32; i++)
+	        if(Ysig[i].read() != res[i])
+		    return 1;  
+            return 0;
+	}
 	    
-	if(Asig.read() == "00000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000110000000000000000000000000000001111" 
-	   && SELsig.read() =="10")
-            return !(Ysig.read() == "00000000000000000000000000000111");
-	*/
+	if(asig == sc_lv<128>("00000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000110000000000000000000000000000001111") 
+	   && selsig == sc_lv<2>("10")) {
+	    sc_lv<32> res = "00000000000000000000000000000111";
+	    for(unsigned i = 0; i < 32; i++) 	        
+	        if(Ysig[i].read() != res[i])
+		    return 1;  
+            return 0;
+	}
+
     }           
 
     return 0;

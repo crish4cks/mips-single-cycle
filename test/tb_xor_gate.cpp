@@ -77,36 +77,38 @@ int sc_main(int argc, char* argv[]) {
     else {
       
         // Take the inputs from command line
-        for(unsigned i = 0; i < 3; i++)
-            Asig[i].write(sc_logic(argv[1][i]));
+        for(int i = 2, j = 0; i >= 0, j < 3; i--, j++)
+            Asig[i].write(sc_logic(argv[1][j]));
 	
 	
 	// Perform tests with cmake
 	
 	sc_start(1, SC_NS);
 	
-        if((str = argv[1]) == "000")
+	sc_lv<3> asig = argv[1];
+	
+        if(asig == sc_lv<3>("000"))
             return !(Ysig.read() == '0');
 
-	if((str = argv[1]) == "001")
+	if(asig == sc_lv<3>("001"))
             return !(Ysig.read() == '1');
 	
-	if((str = argv[1]) == "010")
+	if(asig == sc_lv<3>("010"))
             return !(Ysig.read() == '1');
 	
-	if((str = argv[1]) == "011")
+	if(asig == sc_lv<3>("011"))
             return !(Ysig.read() == '0');
 	
-	if((str = argv[1]) == "100")
+	if(asig == sc_lv<3>("100"))
             return! (Ysig.read() == '1');
 	
-	if((str = argv[1]) == "101")
+	if(asig == sc_lv<3>("101"))
             return !(Ysig.read() == '0');
           
-        if((str = argv[1]) == "110")
+        if(asig == sc_lv<3>("110"))
             return !(Ysig.read() == '0');
 	
-	if((str = argv[1]) == "111")
+	if(asig == sc_lv<3>("111"))
             return !(Ysig.read() == '1');
 	
     }           
