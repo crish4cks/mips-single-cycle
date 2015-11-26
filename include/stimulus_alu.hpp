@@ -24,8 +24,8 @@ SC_MODULE(stimulus_alu) {
         B.write(SC_LOGIC_1);
         CIN.write(SC_LOGIC_1);
 	A_INV.write(SC_LOGIC_0);
-        B_INV.write(SC_LOGIC_0);
-	LESS.write(SC_LOGIC_1);
+        B_INV.write(SC_LOGIC_1);
+	LESS.write(SC_LOGIC_0);
 	OPERATION[1].write(SC_LOGIC_1);
 	OPERATION[0].write(SC_LOGIC_0);
         wait();
@@ -64,8 +64,8 @@ SC_MODULE(stimulus_alu) {
         B.write(SC_LOGIC_1);
         CIN.write(SC_LOGIC_1);
 	A_INV.write(SC_LOGIC_0);
-        B_INV.write(SC_LOGIC_0);
-	LESS.write(SC_LOGIC_1);
+        B_INV.write(SC_LOGIC_1);
+	LESS.write(SC_LOGIC_0);
 	OPERATION[1].write(SC_LOGIC_1);
 	OPERATION[0].write(SC_LOGIC_0);
         wait();
@@ -77,7 +77,7 @@ SC_MODULE(stimulus_alu) {
         B_INV.write(SC_LOGIC_1);
         LESS.write(SC_LOGIC_1);
         OPERATION[1].write(SC_LOGIC_1);
-        OPERATION[0].write(SC_LOGIC_0);
+        OPERATION[0].write(SC_LOGIC_1);
         wait();    
         
         sc_stop();
