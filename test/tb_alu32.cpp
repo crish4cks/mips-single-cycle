@@ -38,7 +38,7 @@ int sc_main(int argc, char* argv[]) {
     
     
     // Check the number of arguments passed
-    if(argc != 3) {
+    if(argc != 6) {
       
         // Instatiate the stimulus generator
         stimulus_alu32 stim("StimGen");
@@ -86,12 +86,14 @@ int sc_main(int argc, char* argv[]) {
 	for(int i = 31; i >= 0; i--) {
             sprintf(ch, "%d", i);
 	    sc_trace(fp, Asig[i], "A(" + string(ch) + ")");
-	    sc_trace(fp, Bsig[i], "B(" + string(ch) + ")");
-	    sc_trace(fp, RESsig[i], "RES(" + string(ch) + ")");
+	    sc_trace(fp, Bsig[i], "B(" + string(ch) + ")");	    
 	}
+	sc_trace(fp, A_INVsig, "A_INV");
+	sc_trace(fp, B_NEGsig, "B_NEG");
 	sc_trace(fp, OPERATIONsig[1], "OPERATION(1)");
 	sc_trace(fp, OPERATIONsig[0], "OPERATION(0)");
-        //sc_trace(fp, Ysig, "Y");
+	for(int i = 31; i >= 0; i--)
+	    sc_trace(fp, RESsig[i], "RES(" + string(ch) + ")");
         
         // Run simulation	
         sc_start();
@@ -107,7 +109,7 @@ int sc_main(int argc, char* argv[]) {
     else {
       
         // Take the inputs from command line
-        for(int i = 31, j = 0; i >= 0, j < 31; i--, j++) {
+        for(int i = 31, j = 0; i >= 0, j < 32; i--, j++) {
             Asig[i].write(sc_logic(argv[1][j]));
 	    Bsig[i].write(sc_logic(argv[2][j]));
 	}
@@ -120,60 +122,103 @@ int sc_main(int argc, char* argv[]) {
 	
 	
 	// Perform tests with cmake
-	/*
+	
 	sc_start(1, SC_NS);
 	
-	sc_lv<128> asig = argv[1];
-	sc_lv<2> selsig = argv[2];	
+	sc_lv<32> asig = argv[1];
+	sc_lv<32> bsig = argv[2];
+	sc_lv<2> operation = argv[5];	
 	
-        if(asig == sc_lv<128>("00000000000000000000000000001010000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111") && selsig == sc_lv<2>("01")) {
-	    sc_lv<32> res = "00000000000000000000000000001100";
+        if(asig == sc_lv<32>("00000000000000000000000000001010") && bsig == sc_lv<32>("00000000000000000000000000000011") && A_INVsig.read() == '0' && B_NEGsig.read() == '0' && operation == sc_lv<2>("10")) {
+	    sc_lv<32> res = "00000000000000000000000000001101";
             for(unsigned i = 0; i < 32; i++)
-	        if(Ysig[i].read() != res[i])
+	        if(RESsig[i].read() != res[i])
 		    return 1;  
+	    if(Zsig.read() != '0' && Vsig.read() != '0' && COUTsig.read() != '0')
+	        return 1;
+            return 0;	    
+	}
+
+	if(asig == sc_lv<32>("01111111111111111111111111111111") && bsig == sc_lv<32>("01111111111111111111111111111111") && A_INVsig.read() == '0' && B_NEGsig.read() == '0' && operation == sc_lv<2>("10")) {
+	    sc_lv<32> res = "11111111111111111111111111111110";
+            for(unsigned i = 0; i < 32; i++)
+	        if(RESsig[i].read() != res[i])
+		    return 1;  
+	    if(Zsig.read() != '0' && Vsig.read() != '1' && COUTsig.read() != '0')
+	        return 1;
+            return 0;
+	}
+	
+	if(asig == sc_lv<32>("00000000000000000000000000001010") && bsig == sc_lv<32>("00000000000000000000000000000011") && A_INVsig.read() == '0' && B_NEGsig.read() == '1' && operation == sc_lv<2>("10")) {
+	    sc_lv<32> res = "00000000000000000000000000000111";
+            for(unsigned i = 0; i < 32; i++)
+	        if(RESsig[i].read() != res[i])
+		    return 1;  
+	    if(Zsig.read() != '0' && Vsig.read() != '0' && COUTsig.read() != '1')
+	        return 1;
+            return 0;
+	}
+	
+	if(asig == sc_lv<32>("00000000000000000000000000001010") && bsig == sc_lv<32>("00000000000000000000000000001011") && A_INVsig.read() == '0' && B_NEGsig.read() == '1' && operation == sc_lv<2>("10")) {
+	    sc_lv<32> res = "11111111111111111111111111111111";
+            for(unsigned i = 0; i < 32; i++)
+	        if(RESsig[i].read() != res[i])
+		    return 1;  
+	    if(Zsig.read() != '0' && Vsig.read() != '0' && COUTsig.read() != '0')
+	        return 1;
+            return 0;
+	}
+	
+	if(asig == sc_lv<32>("00000000000000000000000000001010") && bsig == sc_lv<32>("00000000000000000000000000000011") && A_INVsig.read() == '0' && B_NEGsig.read() == '1' && operation == sc_lv<2>("11")) {
+	    sc_lv<32> res = "00000000000000000000000000000000";
+            for(unsigned i = 0; i < 32; i++)
+	        if(RESsig[i].read() != res[i])
+		    return 1;  
+	    if(Zsig.read() != '1' && Vsig.read() != '0' && COUTsig.read() != '1')
+	        return 1;
+            return 0;
+	}
+	
+	if(asig == sc_lv<32>("00000000000000000000000000001010") && bsig == sc_lv<32>("00000000000000000000000000001011") && A_INVsig.read() == '0' && B_NEGsig.read() == '1' && operation == sc_lv<2>("11")) {
+	    sc_lv<32> res = "00000000000000000000000000000001";
+            for(unsigned i = 0; i < 32; i++)
+	        if(RESsig[i].read() != res[i])
+		    return 1;  
+	    if(Zsig.read() != '0' && Vsig.read() != '0' && COUTsig.read() != '0')
+	        return 1;
+            return 0;
+	}
+	
+	if(asig == sc_lv<32>("00010000000001000000000000001010") && bsig == sc_lv<32>("00010000100000000000000000001011") && A_INVsig.read() == '0' && B_NEGsig.read() == '0' && operation == sc_lv<2>("00")) {
+	    sc_lv<32> res = "00010000000000000000000000001010";
+            for(unsigned i = 0; i < 32; i++)
+	        if(RESsig[i].read() != res[i])
+		    return 1;  
+	    if(Zsig.read() != '0' && Vsig.read() != '0' && COUTsig.read() != '0')
+	        return 1;
+            return 0;
+	}
+	
+	if(asig == sc_lv<32>("00000000000000000000000000001010") && bsig == sc_lv<32>("00000000000000000000000000001011") && A_INVsig.read() == '0' && B_NEGsig.read() == '0' && operation == sc_lv<2>("01")) {
+	    sc_lv<32> res = "00000000000000000000000000001011";
+            for(unsigned i = 0; i < 32; i++)
+	        if(RESsig[i].read() != res[i])
+		    return 1;  
+	    if(Zsig.read() != '0' && Vsig.read() != '0' && COUTsig.read() != '0')
+	        return 1;
+            return 0;
+	}
+	
+	if(asig == sc_lv<32>("00000000000000000000000000001010") && bsig == sc_lv<32>("00000000000000000000000000001011") && A_INVsig.read() == '1' && B_NEGsig.read() == '1' && operation == sc_lv<2>("00")) {
+	    sc_lv<32> res = "11111111111111111111111111110100";
+            for(unsigned i = 0; i < 32; i++)
+	        if(RESsig[i].read() != res[i])
+		    return 1;  
+	    if(Zsig.read() != '0' && Vsig.read() != '0' && COUTsig.read() != '1')
+	        return 1;
             return 0;
 	}
 
-	if(asig == sc_lv<128>("00000000000000000000000000001010000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111") && selsig == sc_lv<2>("00")) {
-	    sc_lv<32> res = "00000000000000000000000000001111";
-	    for(unsigned i = 0; i < 32; i++)
-	        if(Ysig[i].read() != res[i])
-		    return 1;  
-            return 0;
-	}
-	    
-	if(asig == sc_lv<128>("00000000000000000000000000001010000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111") && selsig == sc_lv<2>("11")) {
-	    sc_lv<32> res = "00000000000000000000000000001010";
-	    for(unsigned i = 0; i < 32; i++)
-	        if(Ysig[i].read() != res[i])
-		    return 1;  
-            return 0;
-	}
-	    
-	if(asig == sc_lv<128>("00000000000000000000000000001000000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111") && selsig == sc_lv<2>("11")) {
-	    sc_lv<32> res = "00000000000000000000000000001000";
-	    for(unsigned i = 0; i < 32; i++)
-	        if(Ysig[i].read() != res[i])
-		    return 1;  
-            return 0;
-	}
-	    
-	if(asig == sc_lv<128>("00000000000000000000000000001001000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111") && selsig == sc_lv<2>("11")) {
-	    sc_lv<32> res = "00000000000000000000000000001001";
-	    for(unsigned i = 0; i < 32; i++)
-	        if(Ysig[i].read() != res[i])
-		    return 1;  
-            return 0;
-	}
-	    
-	if(asig == sc_lv<128>("00000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000110000000000000000000000000000001111") && selsig == sc_lv<2>("10")) {
-	    sc_lv<32> res = "00000000000000000000000000000111";
-	    for(unsigned i = 0; i < 32; i++) 	        
-	        if(Ysig[i].read() != res[i])
-		    return 1;  
-            return 0;
-	}
-    */
     }           
     
     return 0;
