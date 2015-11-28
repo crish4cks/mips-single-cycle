@@ -20,12 +20,12 @@ SC_MODULE(checker_alu32) {
       
         cout << setw(7) << "Time";  
 	cout << setw(3) << "A";
-	cout << setw(11) << "B";
-	cout << setw(15) << "A_INV";
+	cout << setw(10) << "B";
+	cout << setw(14) << "A_INV";
 	cout << setw(7) << "B_NEG";
 	cout << setw(11) << "OPERATION";
 	cout << setw(5) << "RES";
-	cout << setw(9) << "Z";
+	cout << setw(8) << "Z";
 	cout << setw(3) << "V";
 	cout << setw(6) << "COUT" << endl;
         
@@ -34,19 +34,18 @@ SC_MODULE(checker_alu32) {
 	    cout << setw(7) << sc_time_stamp();  
 	    for(unsigned i = 0; i < 32; i++)
 	        a[i] = A[i].read();
-	    cout << hex << setw(11) << a;
+	    cout << setw(10) << a.to_string(SC_HEX_US, false);
 	    for(unsigned i = 0; i < 32; i++)
 	        b[i] = B[i].read();
-	    cout << hex << setw(11) << b;
+	    cout << setw(10) << b.to_string(SC_HEX_US, false);
 	    cout << setw(3) << A_INV.read();
 	    cout << setw(7) << B_NEG.read();
 	    operation[0] = OPERATION[0].read();
 	    operation[1] = OPERATION[1].read();
 	    cout << hex << setw(7) << operation;
-	    cout << hex << setw(19);
 	    for(unsigned i = 0; i < 32; i++)
 	        res[i] = RES[i].read();
-	    cout << hex << res;
+	    cout << setw(18) << res.to_string(SC_HEX_US, false);
 	    cout << setw(3) << Z.read();
 	    cout << setw(3) << V.read();
 	    cout << setw(3) << COUT.read() << endl;	    
