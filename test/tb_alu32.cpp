@@ -93,7 +93,10 @@ int sc_main(int argc, char* argv[]) {
 	sc_trace(fp, OPERATIONsig[1], "OPERATION(1)");
 	sc_trace(fp, OPERATIONsig[0], "OPERATION(0)");
 	for(int i = 31; i >= 0; i--)
-	    sc_trace(fp, RESsig[i], "RES(" + string(ch) + ")");
+	    sc_trace(fp, RESsig[i], "RES");
+        sc_trace(fp, Zsig, "Z");
+	sc_trace(fp, Vsig, "V");
+	sc_trace(fp, COUTsig, "COUT");
         
         // Run simulation	
         sc_start();
