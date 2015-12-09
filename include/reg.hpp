@@ -5,7 +5,8 @@
 
 template <unsigned n = 32>
 SC_MODULE(reg) {
-    sc_in<sc_logic> CLK, RST, LOAD, D[n];
+    sc_in<bool> CLK;
+    sc_in<sc_logic> RST, LOAD, D[n];
     sc_out<sc_logic> Q[n];
 
     void update_result() {
