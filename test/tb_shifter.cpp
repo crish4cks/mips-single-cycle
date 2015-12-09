@@ -54,7 +54,7 @@ int sc_main(int argc, char* argv[]) {
         sc_trace_file *fp;          
     
         // Create (and open in write mode) a .vcd file
-        fp = sc_create_vcd_trace_file("alu32");  
+        fp = sc_create_vcd_trace_file("ShiftLeft2");
     
         // Set tracing resolution
         fp->set_time_unit(1, SC_NS);          
