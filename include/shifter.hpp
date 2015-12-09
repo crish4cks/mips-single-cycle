@@ -3,7 +3,7 @@
 
 #include "systemc.h"
 
-template <unsigned amount = 5>
+template <unsigned amount = 2>
 SC_MODULE(shifter) {
     sc_in<sc_logic> INPUT[32], DIRECTION;
     sc_out<sc_logic> OUTPUT[32];
