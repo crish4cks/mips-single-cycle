@@ -24,7 +24,7 @@ SC_MODULE(checker_reg) {
         cout << setw(10) << "Q" << endl;
 
 	while(true) {
-	    wait(); // wait one clock cycle
+	    wait(50, SC_NS); // wait one half of clock cycle
 	    cout << setw(7) << sc_time_stamp();
             cout << setw(3) << CLK.read();
             cout << setw(5) << RST.read();
