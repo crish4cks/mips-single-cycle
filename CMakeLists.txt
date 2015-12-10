@@ -6,6 +6,7 @@ add_library(full_adder "src/full_adder.cpp")
 add_library(alu "src/alu.cpp")
 add_library(alu32 "src/alu32.cpp")
 add_library(alu_control "src/alu_control.cpp")
+add_library(control "src/control.cpp")
 
 add_executable(tb_not_gate "test/tb_not_gate.cpp")
 add_executable(tb_and_gate "test/tb_and_gate.cpp")
