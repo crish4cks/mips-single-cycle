@@ -17,6 +17,7 @@ add_executable(tb_shifter "test/tb_shifter.cpp")
 add_executable(tb_mux "test/tb_mux.cpp")
 add_executable(tb_alu "test/tb_alu.cpp")
 add_executable(tb_alu32 "test/tb_alu32.cpp")
+add_executable(tb_alu_control "test/tb_alu_control.cpp")
 
 target_link_libraries(tb_not_gate systemc)
 target_link_libraries(tb_and_gate systemc)
@@ -28,6 +29,7 @@ target_link_libraries(tb_shifter systemc)
 target_link_libraries(tb_mux systemc)
 target_link_libraries(tb_alu alu full_adder systemc)
 target_link_libraries(tb_alu32 alu32 alu full_adder systemc)
+target_link_libraries(tb_alu_control alu_control systemc)
 
 enable_testing()
 
@@ -115,3 +117,8 @@ add_test(alu32[6] tb_alu32 00000000000000000000000000001010 00000000000000000000
 add_test(alu32[7] tb_alu32 00010000000001000000000000001010 00010000100000000000000000001011 0 0 00 )
 add_test(alu32[8] tb_alu32 00000000000000000000000000001010 00000000000000000000000000001011 0 0 01 )
 add_test(alu32[9] tb_alu32 00000000000000000000000000001010 00000000000000000000000000001011 1 1 00 )
+
+# Tests for alu_control
+add_test(alu_control[1] tb_alu_control 01 110000)
+add_test(alu_control[2] tb_alu_control 10 100010)
+add_test(alu_control[3] tb_alu_control 10 101010)
