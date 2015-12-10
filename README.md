@@ -3,7 +3,7 @@
 * A very simple implementation of the MIPS Single Cycle 32 bit architecture
 * Version: there's no version, since the project is still incomplete
 
-### What do I need to compile/run the code ###
+### What do I need to compile/run the code? ###
 * A Linux distro (i.e. Debian GNU/Linux x86_64)
 * a C/C++ compiler (gcc/g++)
 * the [ SystemC library ](http://accellera.org/downloads/standards/systemc)
