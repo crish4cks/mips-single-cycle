@@ -15,17 +15,17 @@ void alu_control::select_operation() {
         operation = "0010";
     else if(aluop == "01")
         operation = "0110";
-    else if(aluop == "10" && function_code.range(3, 0) == "0000")
+    else if(aluop == "10" && function_code.range(3,0) == "0000")
 	operation = "0010";
-    else if(aluop[1] == '1' && function_code.range(3, 0) == "0010")
+    else if(aluop[1] == '1' && function_code.range(3,0) == "0010")
         operation = "0110";
-    else if(aluop == "10" && function_code.range(3, 0) == "0100")
+    else if(aluop == "10" && function_code.range(3,0) == "0100")
         operation = "0000";
-    else if(aluop == "10" && function_code.range(3, 0) == "0101")
+    else if(aluop == "10" && function_code.range(3,0) == "0101")
         operation = "0001";
-    else if(aluop[1] == '1' && function_code.range(3, 0) == "1010")
+    else if(aluop[1] == '1' && function_code.range(3,0) == "1010")
         operation = "0111";
     
-    for(unsigned i = 0; i < 6; i++)
+    for(unsigned i = 0; i < 4; i++)
         OPERATION[i].write(operation[i]);
 }
