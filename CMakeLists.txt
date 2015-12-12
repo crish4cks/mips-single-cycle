@@ -19,6 +19,7 @@ add_executable(tb_mux "test/tb_mux.cpp")
 add_executable(tb_alu "test/tb_alu.cpp")
 add_executable(tb_alu32 "test/tb_alu32.cpp")
 add_executable(tb_alu_control "test/tb_alu_control.cpp")
+add_executable(tb_control "test/tb_control.cpp")
 
 target_link_libraries(tb_not_gate systemc)
 target_link_libraries(tb_and_gate systemc)
@@ -31,6 +32,7 @@ target_link_libraries(tb_mux systemc)
 target_link_libraries(tb_alu alu full_adder systemc)
 target_link_libraries(tb_alu32 alu32 alu full_adder systemc)
 target_link_libraries(tb_alu_control alu_control systemc)
+target_link_libraries(tb_control control systemc)
 
 enable_testing()
 
@@ -123,3 +125,10 @@ add_test(alu32[9] tb_alu32 00000000000000000000000000001010 00000000000000000000
 add_test(alu_control[1] tb_alu_control 01 110000)
 add_test(alu_control[2] tb_alu_control 10 100010)
 add_test(alu_control[3] tb_alu_control 10 101010)
+
+# Tests for control
+add_test(control[1] tb_control 000000)
+add_test(control[2] tb_control 100011)
+add_test(control[3] tb_control 101011)
+add_test(control[4] tb_control 000100)
+add_test(control[5] tb_control 111111)
