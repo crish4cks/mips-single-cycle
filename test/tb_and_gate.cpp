@@ -1,11 +1,17 @@
+#include <string>
 #include "and_gate.hpp"
 #include "stimulus_and_gate.hpp"
 #include "checker_and_gate.hpp"
 
+using namespace std;
+
 int sc_main(int argc, char* argv[]) {
+  
+    string str("");
+    char ch[3];
     
     // Stimulus signals
-    sc_signal< sc_lv<3> > Asig;
+    sc_signal<sc_logic> Asig[3];
     sc_signal<sc_logic> Ysig;
     sc_clock TestCLK("TestClock", 100, SC_NS, 0.5, 0, SC_NS);
     
@@ -14,7 +20,8 @@ int sc_main(int argc, char* argv[]) {
     and_gate<3> DUT("AndGate");           
                    
     // Assign signals
-    DUT.A(Asig);                             
+    for(unsigned i = 0; i < 3; i++)
+        DUT.A[i](Asig[i]);                             
     DUT.Y(Ysig);
     
     
@@ -26,14 +33,16 @@ int sc_main(int argc, char* argv[]) {
     
         // Assign signals
         stim.CLK(TestCLK);
-        stim.A(Asig);
+	for(unsigned i = 0; i < 3; i++)
+            stim.A[i](Asig[i]);
       
 	// Instatiate the checker
         checker_and_gate chk("Checker");
     
         // Assign signals
         chk.CLK(TestCLK);
-        chk.A(Asig);                             
+	for(unsigned i = 0; i < 3; i++)
+            chk.A[i](Asig[i]);                             
         chk.Y(Ysig);
     
 	
@@ -48,7 +57,10 @@ int sc_main(int argc, char* argv[]) {
     
         // Add signals to trace file
 	sc_trace(fp, TestCLK, "CLK");
-        sc_trace(fp, Asig, "A");                  
+	for(int i = 2; i >= 0; i--) {
+            sprintf(ch, "%d", i);
+	    sc_trace(fp, Asig[i], "A(" + string(ch) + ")");
+	}
         sc_trace(fp, Ysig, "Y");
         
         // Run simulation	
@@ -65,35 +77,38 @@ int sc_main(int argc, char* argv[]) {
     else {
       
         // Take the inputs from command line
-        Asig.write(argv[1]);
+        for(int i = 2, j = 0; i >= 0, j < 3; i--, j++)
+            Asig[i].write(sc_logic(argv[1][j]));
 	
 	
 	// Perform tests with cmake
 	
 	sc_start(1, SC_NS);
 	
-        if(Asig.read() == "000")
+	sc_lv<3> asig = argv[1];	
+	
+        if(asig == sc_lv<3>("000"))
             return !(Ysig.read() == '0');
 
-	if(Asig.read() == "001")
+	if(asig == sc_lv<3>("001"))
             return !(Ysig.read() == '0');
 	
-	if(Asig.read() == "010")
+	if(asig == sc_lv<3>("010"))
             return !(Ysig.read() == '0');
 	
-	if(Asig.read() == "011")
+	if(asig == sc_lv<3>("011"))
             return !(Ysig.read() == '0');
-	
-	if(Asig.read() == "100")
+
+	if(asig == sc_lv<3>("100"))  
             return! (Ysig.read() == '0');
-	
-	if(Asig.read() == "101")
+
+	if(asig == sc_lv<3>("101"))
             return !(Ysig.read() == '0');
           
-        if(Asig.read() == "110")
+        if(asig == sc_lv<3>("110"))
             return !(Ysig.read() == '0');
 	
-	if(Asig.read() == "111")
+	if(asig == sc_lv<3>("111"))
             return !(Ysig.read() == '1');
 	
     }           

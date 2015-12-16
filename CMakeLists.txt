@@ -3,22 +3,38 @@ cmake_minimum_required (VERSION 2.6)
 include_directories ("include")
 
 add_library(full_adder "src/full_adder.cpp")
+add_library(alu "src/alu.cpp")
+add_library(alu32 "src/alu32.cpp")
+add_library(alu_control "src/alu_control.cpp")
+add_library(control "src/control.cpp")
 
 add_executable(tb_not_gate "test/tb_not_gate.cpp")
 add_executable(tb_and_gate "test/tb_and_gate.cpp")
 add_executable(tb_or_gate "test/tb_or_gate.cpp")
 add_executable(tb_xor_gate "test/tb_xor_gate.cpp")
 add_executable(tb_full_adder "test/tb_full_adder.cpp")
+add_executable(tb_reg "test/tb_reg.cpp")
+add_executable(tb_shifter "test/tb_shifter.cpp")
+add_executable(tb_decoder "test/tb_decoder.cpp")
 add_executable(tb_mux "test/tb_mux.cpp")
-#add_executable(tb_alu "test/tb_alu.cpp")
+add_executable(tb_alu "test/tb_alu.cpp")
+add_executable(tb_alu32 "test/tb_alu32.cpp")
+add_executable(tb_alu_control "test/tb_alu_control.cpp")
+add_executable(tb_control "test/tb_control.cpp")
 
 target_link_libraries(tb_not_gate systemc)
 target_link_libraries(tb_and_gate systemc)
 target_link_libraries(tb_or_gate systemc)
 target_link_libraries(tb_xor_gate systemc)
 target_link_libraries(tb_full_adder full_adder systemc)
+target_link_libraries(tb_reg systemc)
+target_link_libraries(tb_shifter systemc)
+target_link_libraries(tb_decoder systemc)
 target_link_libraries(tb_mux systemc)
-#target_link_libraries(tb_alu full_adder systemc)
+target_link_libraries(tb_alu alu full_adder systemc)
+target_link_libraries(tb_alu32 alu32 alu full_adder systemc)
+target_link_libraries(tb_alu_control alu_control systemc)
+target_link_libraries(tb_control control systemc)
 
 enable_testing()
 
@@ -66,6 +82,24 @@ add_test(full_adder[6] tb_full_adder 1 0 1)
 add_test(full_adder[7] tb_full_adder 1 1 0)
 add_test(full_adder[8] tb_full_adder 1 1 1)
 
+# Tests for reg  
+add_test(reg[1] tb_reg 00000000000000000000000000010000 1 1)
+add_test(reg[2] tb_reg 00000000000000000000000010101010 1 1)
+add_test(reg[3] tb_reg 00000000000000000000000010101011 1 1)
+add_test(reg[4] tb_reg 00000000000000000000000010101010 0 0)
+add_test(reg[5] tb_reg 00000000000000000000000010101010 0 1)
+
+# Tests for shifter  
+add_test(shifter[1] tb_shifter 00000000000000000000000000001010 0)
+add_test(shifter[2] tb_shifter 00000000000000000000000000001010 1)
+add_test(shifter[3] tb_shifter 10000000000000000000000000101011 0)
+add_test(shifter[4] tb_shifter 00000000000000000001000000101011 1)
+
+# Tests for decoder  
+add_test(decoder[1] tb_decoder 00011)
+add_test(decoder[2] tb_decoder 01010)
+add_test(decoder[3] tb_decoder 11111)
+
 # Tests for mux
 add_test(mux[1] tb_mux 00000000000000000000000000001010000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111 01)
 add_test(mux[2] tb_mux 00000000000000000000000000001010000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111 00)
@@ -73,3 +107,35 @@ add_test(mux[3] tb_mux 000000000000000000000000000010100000000000000000000000000
 add_test(mux[4] tb_mux 00000000000000000000000000001000000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111 11)
 add_test(mux[5] tb_mux 00000000000000000000000000001001000000000000000000000000000010110000000000000000000000000000110000000000000000000000000000001111 11)
 add_test(mux[6] tb_mux 00000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000110000000000000000000000000000001111 10)
+
+# Tests for alu
+add_test(alu[1] tb_alu 0 1 0 0 0 0 10)
+add_test(alu[2] tb_alu 1 1 1 0 0 1 10)
+add_test(alu[3] tb_alu 1 0 0 0 0 0 01)
+add_test(alu[4] tb_alu 1 0 0 0 0 0 00)
+add_test(alu[5] tb_alu 1 1 0 0 0 0 11)
+add_test(alu[6] tb_alu 0 1 1 0 0 1 10)
+add_test(alu[7] tb_alu 0 1 1 1 0 1 11)
+
+# Tests for alu32
+add_test(alu32[1] tb_alu32 00000000000000000000000000001010 00000000000000000000000000000011 0 0 10 )
+add_test(alu32[2] tb_alu32 01111111111111111111111111111111 01111111111111111111111111111111 0 0 10 )
+add_test(alu32[3] tb_alu32 00000000000000000000000000001010 00000000000000000000000000000011 0 1 10 )
+add_test(alu32[4] tb_alu32 00000000000000000000000000001010 00000000000000000000000000001011 0 1 10 )
+add_test(alu32[5] tb_alu32 00000000000000000000000000001010 00000000000000000000000000000011 0 1 11 )
+add_test(alu32[6] tb_alu32 00000000000000000000000000001010 00000000000000000000000000001011 0 1 11 )
+add_test(alu32[7] tb_alu32 00010000000001000000000000001010 00010000100000000000000000001011 0 0 00 )
+add_test(alu32[8] tb_alu32 00000000000000000000000000001010 00000000000000000000000000001011 0 0 01 )
+add_test(alu32[9] tb_alu32 00000000000000000000000000001010 00000000000000000000000000001011 1 1 00 )
+
+# Tests for alu_control
+add_test(alu_control[1] tb_alu_control 01 110000)
+add_test(alu_control[2] tb_alu_control 10 100010)
+add_test(alu_control[3] tb_alu_control 10 101010)
+
+# Tests for control
+add_test(control[1] tb_control 000000)
+add_test(control[2] tb_control 100011)
+add_test(control[3] tb_control 101011)
+add_test(control[4] tb_control 000100)
+add_test(control[5] tb_control 111111)

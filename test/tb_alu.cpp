@@ -3,10 +3,13 @@
 #include "checker_alu.hpp"
 
 int sc_main(int argc, char* argv[]) {
+  
+    // Suppress zero-time warnings related to numeric conversions
+    sc_report_handler::set_actions(SC_ID_VECTOR_CONTAINS_LOGIC_VALUE_, SC_DO_NOTHING);
     
     // Stimulus signals
     sc_signal<sc_logic> Asig, Bsig, CINsig, LESSsig, A_INVsig, B_INVsig, RESsig, SETsig, COUTsig;
-    sc_signal<sc_lv<2> > OPERATIONsig;
+    sc_signal<sc_logic> OPERATIONsig[2];
     sc_clock TestCLK("TestClock", 100, SC_NS, 0.5, 0, SC_NS);
     
     
@@ -20,7 +23,8 @@ int sc_main(int argc, char* argv[]) {
     DUT.LESS(LESSsig);
     DUT.A_INV(A_INVsig);
     DUT.B_INV(B_INVsig);
-    DUT.OPERATION(OPERATIONsig);
+    DUT.OPERATION[0](OPERATIONsig[0]);
+    DUT.OPERATION[1](OPERATIONsig[1]);
     DUT.RES(RESsig);
     DUT.SET(SETsig);
     DUT.COUT(COUTsig);
@@ -39,7 +43,8 @@ int sc_main(int argc, char* argv[]) {
 	stim.LESS(LESSsig);
         stim.A_INV(A_INVsig);
         stim.B_INV(B_INVsig);
-        stim.OPERATION(OPERATIONsig);
+	stim.OPERATION[0](OPERATIONsig[0]);
+        stim.OPERATION[1](OPERATIONsig[1]);
         stim.CIN(CINsig);
       
 	
@@ -54,7 +59,8 @@ int sc_main(int argc, char* argv[]) {
         chk.LESS(LESSsig);
         chk.A_INV(A_INVsig);
         chk.B_INV(B_INVsig);
-        chk.OPERATION(OPERATIONsig);
+        chk.OPERATION[0](OPERATIONsig[0]);
+        chk.OPERATION[1](OPERATIONsig[1]);
         chk.RES(RESsig);
         chk.SET(SETsig);
         chk.COUT(COUTsig);
@@ -77,7 +83,8 @@ int sc_main(int argc, char* argv[]) {
 	sc_trace(fp, LESSsig, "LESS");
 	sc_trace(fp, A_INVsig, "A_INV");
 	sc_trace(fp, B_INVsig, "B_INV");
-	sc_trace(fp, OPERATIONsig, "OPERATION");
+	sc_trace(fp, OPERATIONsig[1], "OPERATION(1)");
+	sc_trace(fp, OPERATIONsig[0], "OPERATION(0)");
         sc_trace(fp, RESsig, "RES");
 	sc_trace(fp, SETsig, "SET");
         sc_trace(fp, COUTsig, "COUT");
@@ -96,39 +103,43 @@ int sc_main(int argc, char* argv[]) {
     else {
       
         // Take the inputs from command line
-        /*
+        
         Asig.write(sc_logic(argv[1][0]));
         Bsig.write(sc_logic(argv[2][0]));
         CINsig.write(sc_logic(argv[3][0]));  
-	*/
+	LESSsig.write(sc_logic(argv[4][0]));
+        A_INVsig.write(sc_logic(argv[5][0]));
+        B_INVsig.write(sc_logic(argv[6][0]));
+	OPERATIONsig[0].write(sc_logic(argv[7][1]));
+	OPERATIONsig[1].write(sc_logic(argv[7][0]));
+	
 	
 	// Perform tests with cmake
-	/*
+	
 	sc_start(1, SC_NS);
 	
-        if(Asig.read() == '0' && Bsig.read() == '0' && CINsig.read() == '0')
-	    return !(Ysig.read() == '0' && COUTsig.read() == '0');
+	sc_lv<2> operation = argv[7];
+	
+        if(Asig.read() == '0' && Bsig.read() == '1' && CINsig.read() == '0' && LESSsig.read() == '0' && A_INVsig.read() == '0' && B_INVsig.read() == '0' && operation == sc_lv<2>("10"))
+	    return !(RESsig.read() == '1' && SETsig.read() == '1' && COUTsig.read() == '0');
 
-        if(Asig.read() == '0' && Bsig.read() == '0' && CINsig.read() == '1')
-            return !(Ysig.read() == '1' && COUTsig.read() == '0');
-
-        if(Asig.read() == '0' && Bsig.read() == '1' && CINsig.read() == '0')
-            return !(Ysig.read() == '1' && COUTsig.read() == '0');
-
-        if(Asig.read() == '0' && Bsig.read() == '1' && CINsig.read() == '1')
-            return !(Ysig.read() == '0' && COUTsig.read() == '1');
-
-        if(Asig.read() == '1' && Bsig.read() == '0' && CINsig.read() == '0')
-            return !(Ysig.read() == '1' && COUTsig.read() == '0');
-
-        if(Asig.read() == '1' && Bsig.read() == '0' && CINsig.read() == '1')
-            return !(Ysig.read() == '0' && COUTsig.read() == '1');
-
-        if(Asig.read() == '1' && Bsig.read() == '1' && CINsig.read() == '0')
-            return !(Ysig.read() == '0' && COUTsig.read() == '1');
-
-        if(Asig.read() == '1' && Bsig.read() == '1' && CINsig.read() == '1')
-            return !(Ysig.read() == '1' && COUTsig.read() == '1');  */
+        if(Asig.read() == '1' && Bsig.read() == '1' && CINsig.read() == '1' && LESSsig.read() == '0' && A_INVsig.read() == '0' && B_INVsig.read() == '1' && operation == sc_lv<2>("10"))
+	    return !(RESsig.read() == '0' && SETsig.read() == '0' && COUTsig.read() == '1');
+	
+	if(Asig.read() == '1' && Bsig.read() == '0' && CINsig.read() == '0' && LESSsig.read() == '0' && A_INVsig.read() == '0' && B_INVsig.read() == '0' && operation == sc_lv<2>("01"))
+	    return !(RESsig.read() == '1' && SETsig.read() == '1' && COUTsig.read() == '0');
+	
+	if(Asig.read() == '1' && Bsig.read() == '0' && CINsig.read() == '0' && LESSsig.read() == '0' && A_INVsig.read() == '0' && B_INVsig.read() == '0' && operation == sc_lv<2>("00"))
+	    return !(RESsig.read() == '0' && SETsig.read() == '1' && COUTsig.read() == '0');
+	
+	if(Asig.read() == '1' && Bsig.read() == '1' && CINsig.read() == '0' && LESSsig.read() == '0' && A_INVsig.read() == '0' && B_INVsig.read() == '0' && operation == sc_lv<2>("11"))
+	    return !(RESsig.read() == '0' && SETsig.read() == '0' && COUTsig.read() == '1');
+	
+	if(Asig.read() == '0' && Bsig.read() == '1' && CINsig.read() == '1' && LESSsig.read() == '0' && A_INVsig.read() == '0' && B_INVsig.read() == '1' && operation == sc_lv<2>("10"))
+	    return !(RESsig.read() == '1' && SETsig.read() == '1' && COUTsig.read() == '0');
+	
+	if(Asig.read() == '0' && Bsig.read() == '1' && CINsig.read() == '1' && LESSsig.read() == '1' && A_INVsig.read() == '0' && B_INVsig.read() == '1' && operation == sc_lv<2>("11"))
+	    return !(RESsig.read() == '1' && SETsig.read() == '1' && COUTsig.read() == '0');
               
     }           
 

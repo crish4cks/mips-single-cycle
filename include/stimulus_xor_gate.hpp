@@ -4,33 +4,49 @@
 #include "systemc.h"
 
 SC_MODULE(stimulus_xor_gate) {
-    sc_out< sc_lv<3> > A;
+    sc_out<sc_logic> A[3];
     sc_in<bool> CLK;
 
     void StimulusGenerator() {
-        
-        A.write("000");
+                
+	A[2].write(SC_LOGIC_0);
+	A[1].write(SC_LOGIC_0);
+	A[0].write(SC_LOGIC_0);
         wait();
       
-        A.write("001");
+	A[2].write(SC_LOGIC_0);
+	A[1].write(SC_LOGIC_0);
+	A[0].write(SC_LOGIC_1);
         wait();
     
-        A.write("010");
+	A[2].write(SC_LOGIC_0);
+	A[1].write(SC_LOGIC_1);
+	A[0].write(SC_LOGIC_0);
         wait();
 
-        A.write("011");
+	A[2].write(SC_LOGIC_0);
+	A[1].write(SC_LOGIC_1);
+	A[0].write(SC_LOGIC_1);
         wait();
 
-        A.write("100");
+	A[2].write(SC_LOGIC_1);
+	A[1].write(SC_LOGIC_0);
+	A[0].write(SC_LOGIC_0);
         wait();
 	
-	A.write("101");
+	A[2].write(SC_LOGIC_1);
+	A[1].write(SC_LOGIC_0);
+	A[0].write(SC_LOGIC_1);
         wait();
 	
-	A.write("110");
+	A[2].write(SC_LOGIC_1);
+	A[1].write(SC_LOGIC_1);
+	A[0].write(SC_LOGIC_0);
         wait();
 	
-	A.write("111");
+	A[2].write(SC_LOGIC_1);
+	A[1].write(SC_LOGIC_1);
+	A[0].write(SC_LOGIC_1);
         wait();
         
         sc_stop();

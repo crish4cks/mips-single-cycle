@@ -9,7 +9,7 @@ using namespace std;
 
 SC_MODULE(checker_and_gate) {
     
-    sc_in< sc_lv<3> > A;
+    sc_in<sc_logic> A[3];
     sc_in<sc_logic> Y;
     sc_in<bool> CLK;
     
@@ -21,8 +21,10 @@ SC_MODULE(checker_and_gate) {
         
 	while(true) {
 	    wait(); // wait one clock cycle
-	    cout << setw(7) << sc_time_stamp();  
-	    cout << setw(7) << A.read();
+	    cout << setw(7) << sc_time_stamp();
+	    cout << setw(5);
+	    for(int i = 2; i >= 0; i--)
+	        cout << A[i].read();	    
 	    cout << setw(5) << Y.read() << endl;
         }
     }

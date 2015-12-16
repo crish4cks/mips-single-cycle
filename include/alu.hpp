@@ -10,8 +10,9 @@
 
 SC_MODULE(alu) {
     sc_in<sc_logic> A, B, CIN, LESS, A_INV, B_INV;
-    sc_in<sc_lv<2> > OPERATION;
+    sc_in<sc_logic> OPERATION[2];
     sc_out<sc_logic> RES, SET, COUT;
+    
   
     // Declaration of the components
     not_gate not0, not1;
@@ -23,14 +24,17 @@ SC_MODULE(alu) {
     
     // Signals for connections between components
     sc_signal<sc_logic> A0, M0, M1, O0, S0, X0, X1;
-  
+    
+    // Update the SET output pin
+    void update_set();
+    
     SC_CTOR(alu) : not0("Not0"), not1("Not1"), mux0("Mux0"), mux1("Mux1"), mux2("Mux2"), and0("And0"), or0("Or0"), fa0("Fa0") {
       
         not0.A(A);
 	not0.Y(M0);
 	
-	not0.A(B);
-	not0.Y(M1);
+	not1.A(B);
+	not1.Y(M1);
 	
 	and0.A[0](X0);
 	and0.A[1](X1);
@@ -64,7 +68,8 @@ SC_MODULE(alu) {
 	mux2.SEL[1](OPERATION[1]);
 	mux2.Y[0](RES);
 	
-	SET.write(S0.read());
+	SC_METHOD(update_set);
+        sensitive << S0;
 	
     }
 };

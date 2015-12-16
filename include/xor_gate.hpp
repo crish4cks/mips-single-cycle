@@ -5,16 +5,21 @@
 
 template <unsigned n>
 SC_MODULE(xor_gate) {
-    sc_in<sc_lv<n> > A;
+    sc_in<sc_logic> A[n];
     sc_out<sc_logic> Y;
   
-    void xor_generic() {
-        Y.write( A.read().xor_reduce() );
+    void xor_generic() { 
+        sc_logic tmp;
+	tmp = A[0].read();
+        for(unsigned i = 1; i < n; i++)
+	    tmp = tmp ^ A[i].read();
+        Y.write(tmp);
     }
   
     SC_CTOR(xor_gate) {
         SC_METHOD(xor_generic);
-        sensitive << A;
+	for(unsigned i = 0; i < n; i++)
+            sensitive << A[i];
     }
 };
 
