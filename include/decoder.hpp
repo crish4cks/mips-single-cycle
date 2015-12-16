@@ -32,7 +32,7 @@ SC_MODULE(decoder) {
 	    sc_lv<1> tmp;
             for(unsigned i = 0; i < n; i++) {
 	        tmp[0] = X[i].read();
-	        res += tmp[0].to_uint() * static_cast<unsigned>(pow(2, i));  
+	        res += tmp.to_uint() * static_cast<unsigned>(pow(2, i));  
 	    }
 	    return res;
         }
