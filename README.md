@@ -3,7 +3,7 @@
 * A very simple implementation of the MIPS Single Cycle 32 bit architecture
 * Version: there's no version, since the project is still incomplete
 
-### What do you need to compile/run the code ###
+### What do I need to compile/run the code? ###
 * A Linux distro (i.e. Debian GNU/Linux x86_64)
 * a C/C++ compiler (gcc/g++)
 * the [ SystemC library ](http://accellera.org/downloads/standards/systemc)
@@ -34,9 +34,17 @@ Build and install:
 
 
 #### Download, compile and run the code in this repo ####
-Downlad the stable version:
+
+At this time there are two main branches: master and testing.
+The first one corresponds to the 'stable' version but it could be not up to date, so if you want to try the last changes, I suggest you to choose the 'current' version.
+
+Download the 'stable' version:
 
     git clone https://curban1@bitbucket.org/curban1/mips-single-cycle.git
+
+Download the 'current' version:
+
+    git clone -b testing https://curban1@bitbucket.org/curban1/mips-single-cycle.git
 
 Build the sources:
     
