@@ -13,11 +13,6 @@ SC_MODULE(data_memory) {
     sc_in<sc_logic> RST, MEMREAD, MEMWRITE, ADDRESS[MAX_SIZE], WRITE_DATA[MAX_SIZE];
     sc_out<sc_logic> READ_DATA[MAX_SIZE];
     
-    void init() {
-        for(unsigned i = 0; i < dim; i++)    
-	    READ_DATA[i].initialize(SC_LOGIC_0);
-    }
-    
     void reset() {
         if(RST.read() == '0')
             for(unsigned i = 0; i < dim; i++)
@@ -73,6 +68,11 @@ SC_MODULE(data_memory) {
         sc_vector<sc_lv<8> > mem;
 	unsigned dim;
   
+	void init() {
+            for(unsigned i = 0; i < dim; i++)    
+	        READ_DATA[i].initialize(SC_LOGIC_0);
+        }
+	
 };
 
 #endif
