@@ -69,8 +69,10 @@ SC_MODULE(data_memory) {
 	unsigned dim;
   
 	void init() {
-            for(unsigned i = 0; i < dim; i++)    
+            for(unsigned i = 0; i < dim; i++) {
+	        mem.at(i) = sc_lv<8>("00000000");
 	        READ_DATA[i].initialize(SC_LOGIC_0);
+	    }
         }
 	
 };
