@@ -22,6 +22,7 @@ add_executable(tb_alu32 "test/tb_alu32.cpp")
 add_executable(tb_alu_control "test/tb_alu_control.cpp")
 add_executable(tb_control "test/tb_control.cpp")
 add_executable(tb_data_memory "test/tb_data_memory.cpp")
+add_executable(tb_instruction_memory "test/tb_instruction_memory.cpp")
 
 target_link_libraries(tb_not_gate systemc)
 target_link_libraries(tb_and_gate systemc)
@@ -37,6 +38,7 @@ target_link_libraries(tb_alu32 alu32 alu full_adder systemc)
 target_link_libraries(tb_alu_control alu_control systemc)
 target_link_libraries(tb_control control systemc)
 target_link_libraries(tb_data_memory systemc)
+target_link_libraries(tb_instruction_memory systemc)
 
 enable_testing()
 
@@ -142,6 +144,12 @@ add_test(control[3] tb_control 101011)
 add_test(control[4] tb_control 000100)
 add_test(control[5] tb_control 111111)
 
-# Tests for tb_data_memory
+# Tests for data_memory
 add_test(data_memory[1] tb_data_memory 1 0 1 00000000000000000000000000000000 00000000000000000000000010111010)
 add_test(data_memory[2] tb_data_memory 0 1 0 00000000000000000000000000000000 00000000000000000000000110111010)
+
+# Tests for instruction_memory
+add_test(instruction_memory[1] tb_instruction_memory 00000000000000000000000000000000)
+add_test(instruction_memory[2] tb_instruction_memory 00000000000000000000000000000100)
+add_test(instruction_memory[3] tb_instruction_memory 00000000000000000000000000001000)
+add_test(instruction_memory[4] tb_instruction_memory 00000000000000000000000000001100)
