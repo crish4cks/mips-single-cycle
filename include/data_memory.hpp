@@ -1,9 +1,9 @@
 #ifndef DATA_MEMORY_HPP
 #define DATA_MEMORY_HPP
 
-#include "systemc.h"
 #include <cassert>
 #include <cmath>
+#include "systemc.h"
 
 const unsigned MAX_SIZE = 32; 
 
@@ -20,7 +20,7 @@ SC_MODULE(data_memory) {
     }
     
     void read_mem() {
-        sc_lv<32> address, read_data;
+        sc_lv<MAX_SIZE> address, read_data;
         for(unsigned i = 0; i < MAX_SIZE; i++)
 	    address[i] = ADDRESS[i].read();
 	
