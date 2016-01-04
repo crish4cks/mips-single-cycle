@@ -8,7 +8,8 @@
 #include "reg.hpp"
 
 SC_MODULE(register_file) {
-    sc_in<sc_logic> CLK, RST, REGWRITE, READ_REGISTER_1[5], READ_REGISTER_2[5], WRITE_REGISTER[5], WRITE_DATA[32];
+    sc_in<bool> CLK;
+    sc_in<sc_logic> RST, REGWRITE, READ_REGISTER_1[5], READ_REGISTER_2[5], WRITE_REGISTER[5], WRITE_DATA[32];
     sc_out<sc_logic> READ_DATA_1[32], READ_DATA_2[32];
     
     // Declaration of the components    
