@@ -40,7 +40,7 @@ int sc_main(int argc, char* argv[]) {
     // Check the number of arguments passed
     if(argc != 6) {
       
-        // Instatiate the stimulus generator
+        // Instantiate the stimulus generator
         stimulus_alu32 stim("StimGen");
     
         // Assign signals
@@ -54,7 +54,7 @@ int sc_main(int argc, char* argv[]) {
         stim.OPERATION[0](OPERATIONsig[0]);
         stim.OPERATION[1](OPERATIONsig[1]);
       
-	// Instatiate the checker
+	// Instantiate the checker
         checker_alu32 chk("Checker");
     
         // Assign signals
@@ -72,7 +72,7 @@ int sc_main(int argc, char* argv[]) {
         chk.V(Vsig);
         chk.COUT(COUTsig);    
 	
-        // Only for graphic simulation
+        // Only for graphical simulation
         sc_trace_file *fp;          
     
         // Create (and open in write mode) a .vcd file
@@ -137,7 +137,7 @@ int sc_main(int argc, char* argv[]) {
             for(unsigned i = 0; i < 32; i++)
 	        if(RESsig[i].read() != res[i])
 		    return 1;  
-	    if(Zsig.read() != '0' && Vsig.read() != '0' && COUTsig.read() != '0')
+	    if(Zsig.read() != '0' || Vsig.read() != '0' || COUTsig.read() != '0')
 	        return 1;
             return 0;	    
 	}
@@ -147,7 +147,7 @@ int sc_main(int argc, char* argv[]) {
             for(unsigned i = 0; i < 32; i++)
 	        if(RESsig[i].read() != res[i])
 		    return 1;  
-	    if(Zsig.read() != '0' && Vsig.read() != '1' && COUTsig.read() != '0')
+	    if(Zsig.read() != '0' || Vsig.read() != '1' || COUTsig.read() != '0')
 	        return 1;
             return 0;
 	}
@@ -157,7 +157,7 @@ int sc_main(int argc, char* argv[]) {
             for(unsigned i = 0; i < 32; i++)
 	        if(RESsig[i].read() != res[i])
 		    return 1;  
-	    if(Zsig.read() != '0' && Vsig.read() != '0' && COUTsig.read() != '1')
+	    if(Zsig.read() != '0' || Vsig.read() != '0' || COUTsig.read() != '1')
 	        return 1;
             return 0;
 	}
@@ -167,7 +167,7 @@ int sc_main(int argc, char* argv[]) {
             for(unsigned i = 0; i < 32; i++)
 	        if(RESsig[i].read() != res[i])
 		    return 1;  
-	    if(Zsig.read() != '0' && Vsig.read() != '0' && COUTsig.read() != '0')
+	    if(Zsig.read() != '0' || Vsig.read() != '0' || COUTsig.read() != '0')
 	        return 1;
             return 0;
 	}
@@ -177,7 +177,7 @@ int sc_main(int argc, char* argv[]) {
             for(unsigned i = 0; i < 32; i++)
 	        if(RESsig[i].read() != res[i])
 		    return 1;  
-	    if(Zsig.read() != '1' && Vsig.read() != '0' && COUTsig.read() != '1')
+	    if(Zsig.read() != '1' || Vsig.read() != '0' || COUTsig.read() != '1')
 	        return 1;
             return 0;
 	}
@@ -187,7 +187,7 @@ int sc_main(int argc, char* argv[]) {
             for(unsigned i = 0; i < 32; i++)
 	        if(RESsig[i].read() != res[i])
 		    return 1;  
-	    if(Zsig.read() != '0' && Vsig.read() != '0' && COUTsig.read() != '0')
+	    if(Zsig.read() != '0' || Vsig.read() != '0' || COUTsig.read() != '0')
 	        return 1;
             return 0;
 	}
@@ -197,7 +197,7 @@ int sc_main(int argc, char* argv[]) {
             for(unsigned i = 0; i < 32; i++)
 	        if(RESsig[i].read() != res[i])
 		    return 1;  
-	    if(Zsig.read() != '0' && Vsig.read() != '0' && COUTsig.read() != '0')
+	    if(Zsig.read() != '0' || Vsig.read() != '0' || COUTsig.read() != '0')
 	        return 1;
             return 0;
 	}
@@ -207,7 +207,7 @@ int sc_main(int argc, char* argv[]) {
             for(unsigned i = 0; i < 32; i++)
 	        if(RESsig[i].read() != res[i])
 		    return 1;  
-	    if(Zsig.read() != '0' && Vsig.read() != '0' && COUTsig.read() != '0')
+	    if(Zsig.read() != '0' || Vsig.read() != '0' || COUTsig.read() != '0')
 	        return 1;
             return 0;
 	}
@@ -217,7 +217,7 @@ int sc_main(int argc, char* argv[]) {
             for(unsigned i = 0; i < 32; i++)
 	        if(RESsig[i].read() != res[i])
 		    return 1;  
-	    if(Zsig.read() != '0' && Vsig.read() != '0' && COUTsig.read() != '1')
+	    if(Zsig.read() != '0' || Vsig.read() != '0' || COUTsig.read() != '1')
 	        return 1;
             return 0;
 	}
