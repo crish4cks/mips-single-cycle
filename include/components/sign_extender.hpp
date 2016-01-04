@@ -2,6 +2,7 @@
 #define SIGN_EXTENDER_HPP
 
 #include "systemc.h"
+#include <cassert>
 
 template <unsigned n = 16, unsigned m = 32>
 SC_MODULE(sign_extender) {
@@ -16,6 +17,7 @@ SC_MODULE(sign_extender) {
     }
   
     SC_CTOR(sign_extender) {
+        assert(n <= m);
         SC_METHOD(update_result);
         for(unsigned i = 0; i < n; i++)
             sensitive << INPUT[i];
