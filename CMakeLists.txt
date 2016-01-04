@@ -21,6 +21,9 @@ add_executable(tb_alu "test/tb_alu.cpp")
 add_executable(tb_alu32 "test/tb_alu32.cpp")
 add_executable(tb_alu_control "test/tb_alu_control.cpp")
 add_executable(tb_control "test/tb_control.cpp")
+add_executable(tb_data_memory "test/tb_data_memory.cpp")
+add_executable(tb_instruction_memory "test/tb_instruction_memory.cpp")
+add_executable(tb_register_file "test/tb_register_file.cpp")
 
 target_link_libraries(tb_not_gate systemc)
 target_link_libraries(tb_and_gate systemc)
@@ -35,6 +38,9 @@ target_link_libraries(tb_alu alu full_adder systemc)
 target_link_libraries(tb_alu32 alu32 alu full_adder systemc)
 target_link_libraries(tb_alu_control alu_control systemc)
 target_link_libraries(tb_control control systemc)
+target_link_libraries(tb_data_memory systemc)
+target_link_libraries(tb_instruction_memory systemc)
+target_link_libraries(tb_register_file systemc)
 
 enable_testing()
 
@@ -118,15 +124,15 @@ add_test(alu[6] tb_alu 0 1 1 0 0 1 10)
 add_test(alu[7] tb_alu 0 1 1 1 0 1 11)
 
 # Tests for alu32
-add_test(alu32[1] tb_alu32 00000000000000000000000000001010 00000000000000000000000000000011 0 0 10 )
-add_test(alu32[2] tb_alu32 01111111111111111111111111111111 01111111111111111111111111111111 0 0 10 )
-add_test(alu32[3] tb_alu32 00000000000000000000000000001010 00000000000000000000000000000011 0 1 10 )
-add_test(alu32[4] tb_alu32 00000000000000000000000000001010 00000000000000000000000000001011 0 1 10 )
-add_test(alu32[5] tb_alu32 00000000000000000000000000001010 00000000000000000000000000000011 0 1 11 )
-add_test(alu32[6] tb_alu32 00000000000000000000000000001010 00000000000000000000000000001011 0 1 11 )
-add_test(alu32[7] tb_alu32 00010000000001000000000000001010 00010000100000000000000000001011 0 0 00 )
-add_test(alu32[8] tb_alu32 00000000000000000000000000001010 00000000000000000000000000001011 0 0 01 )
-add_test(alu32[9] tb_alu32 00000000000000000000000000001010 00000000000000000000000000001011 1 1 00 )
+add_test(alu32[1] tb_alu32 00000000000000000000000000001010 00000000000000000000000000000011 0 0 10)
+add_test(alu32[2] tb_alu32 01111111111111111111111111111111 01111111111111111111111111111111 0 0 10)
+add_test(alu32[3] tb_alu32 00000000000000000000000000001010 00000000000000000000000000000011 0 1 10)
+add_test(alu32[4] tb_alu32 00000000000000000000000000001010 00000000000000000000000000001011 0 1 10)
+add_test(alu32[5] tb_alu32 00000000000000000000000000001010 00000000000000000000000000000011 0 1 11)
+add_test(alu32[6] tb_alu32 00000000000000000000000000001010 00000000000000000000000000001011 0 1 11)
+add_test(alu32[7] tb_alu32 00010000000001000000000000001010 00010000100000000000000000001011 0 0 00)
+add_test(alu32[8] tb_alu32 00000000000000000000000000001010 00000000000000000000000000001011 0 0 01)
+add_test(alu32[9] tb_alu32 00000000000000000000000000001010 00000000000000000000000000001011 1 1 00)
 
 # Tests for alu_control
 add_test(alu_control[1] tb_alu_control 01 110000)
@@ -139,3 +145,16 @@ add_test(control[2] tb_control 100011)
 add_test(control[3] tb_control 101011)
 add_test(control[4] tb_control 000100)
 add_test(control[5] tb_control 111111)
+
+# Tests for data_memory
+add_test(data_memory[1] tb_data_memory 1 0 1 00000000000000000000000000000000 00000000000000000000000010111010)
+add_test(data_memory[2] tb_data_memory 0 1 0 00000000000000000000000000000000 00000000000000000000000110111010)
+
+# Tests for instruction_memory
+add_test(instruction_memory[1] tb_instruction_memory 00000000000000000000000000000000)
+add_test(instruction_memory[2] tb_instruction_memory 00000000000000000000000000000100)
+add_test(instruction_memory[3] tb_instruction_memory 00000000000000000000000000001000)
+add_test(instruction_memory[4] tb_instruction_memory 00000000000000000000000000001100)
+
+# Tests for register_file
+add_test(register_file[1] tb_register_file 0 1 00001 00010 00101 00000000000000000000000000001010)
