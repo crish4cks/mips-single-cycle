@@ -23,6 +23,7 @@ add_executable(tb_alu_control "test/tb_alu_control.cpp")
 add_executable(tb_control "test/tb_control.cpp")
 add_executable(tb_data_memory "test/tb_data_memory.cpp")
 add_executable(tb_instruction_memory "test/tb_instruction_memory.cpp")
+add_executable(tb_register_file "test/tb_register_file.cpp")
 
 target_link_libraries(tb_not_gate systemc)
 target_link_libraries(tb_and_gate systemc)
@@ -39,6 +40,7 @@ target_link_libraries(tb_alu_control alu_control systemc)
 target_link_libraries(tb_control control systemc)
 target_link_libraries(tb_data_memory systemc)
 target_link_libraries(tb_instruction_memory systemc)
+target_link_libraries(tb_register_file systemc)
 
 enable_testing()
 
@@ -153,3 +155,6 @@ add_test(instruction_memory[1] tb_instruction_memory 000000000000000000000000000
 add_test(instruction_memory[2] tb_instruction_memory 00000000000000000000000000000100)
 add_test(instruction_memory[3] tb_instruction_memory 00000000000000000000000000001000)
 add_test(instruction_memory[4] tb_instruction_memory 00000000000000000000000000001100)
+
+# Tests for register_file
+add_test(register_file[1] tb_register_file 0 1 00001 00010 00101 00000000000000000000000000001010)
