@@ -57,7 +57,7 @@ SC_MODULE(instruction_memory) {
         void load() {
 	    string mem_byte;
 	    unsigned i = 0;
-	    ifstream mem_file("rom.txt");
+	    ifstream mem_file("../test/data/rom.txt");
 	    if(mem_file.is_open()) {
 	        while(getline(mem_file, mem_byte)) {
 		    mem.at(i) = sc_lv<8>(mem_byte.c_str());
