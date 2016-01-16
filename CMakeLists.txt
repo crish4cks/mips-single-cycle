@@ -9,6 +9,7 @@ add_library(alu "src/alu.cpp")
 add_library(alu32 "src/alu32.cpp")
 add_library(alu_control "src/alu_control.cpp")
 add_library(control "src/control.cpp")
+add_library(datapath "src/datapath.cpp")
 
 add_executable(tb_not_gate "test/testbenches/tb_not_gate.cpp")
 add_executable(tb_and_gate "test/testbenches/tb_and_gate.cpp")
