@@ -15,6 +15,19 @@ SC_MODULE(datapath) {
     sc_in<sc_logic> RST, ALUSRC, MEMREAD, MEMWRITE, MEMTOREG, REGDST, REGWRITE, BRANCH_SEL, JUMP, OPERATION[4];
     sc_out<sc_logic> OPCODE[6], FUNCT[6], Z, V;
     
+    // Outputs used for debug
+    sc_out<sc_logic> PROGRAM_COUNTER[32];
+    sc_out<sc_logic> INSTRUCTION[32];
+    sc_out<sc_logic> REGFILE_READ_REG_1[5]; 
+    sc_out<sc_logic> REGFILE_READ_REG_2[5]; 
+    sc_out<sc_logic> REGFILE_WRITE_REG[5];
+    sc_out<sc_logic> REGFILE_WRITE_DATA[32];
+    sc_out<sc_logic> REGFILE_READ_DATA_1[32];
+    sc_out<sc_logic> REGFILE_READ_DATA_2[32];
+    sc_out<sc_logic> MEM_DATA_ADDRESS[32];
+    sc_out<sc_logic> MEM_READ_DATA[32];
+    sc_out<sc_logic> MEM_WRITE_DATA[32];
+    
     // Declaration of the components    
     alu32 add0, add1, alu0;                    // The two adders and the ALU
     data_memory<4> dat0;                       // Data memory
@@ -48,6 +61,19 @@ SC_MODULE(datapath) {
     sc_signal<sc_logic> R1[32];     // from register file's output to second mux and data memory inputs
     sc_signal<sc_logic> S0[32];     // from first shifter's output to fourth mux's input
     sc_signal<sc_logic> S1[32];     // from second shifter's output to second adder's input
+    
+    
+    // Update debug signals
+    void update_program_counter();
+    void update_instruction();
+    void update_regfile_read_reg_1();
+    void update_regfile_read_reg_2();
+    void update_regfile_write_reg();
+    void update_regfile_write_data();
+    void update_regfile_read_data_1();
+    void update_regfile_read_data_2();
+    void update_mem_data_address();
+    void update_mem_read_data();
     
     
     SC_CTOR(datapath) : add0("Adder0"), add1("Adder1"), alu0("ALU"), dat0("DataMemory"), instr0("InstructionMemory"), 
@@ -228,6 +254,48 @@ SC_MODULE(datapath) {
 	    dat0.ADDRESS[i](AL0[i]);  
 	    dat0.WRITE_DATA[i](DT0[i]);
 	}
+	
+	
+	
+	SC_METHOD(update_program_counter);
+	for(unsigned i = 0; i < 32; i++)
+	    sensitive << P0[i];
+	
+	SC_METHOD(update_instruction);
+	for(unsigned i = 0; i < 32; i++)
+	    sensitive << I0[i];
+	
+	SC_METHOD(update_regfile_read_reg_1);
+	for(unsigned i = 0; i < 5; i++)
+	    sensitive << I0[i + 21];
+	
+	SC_METHOD(update_regfile_read_reg_2);
+	for(unsigned i = 0; i < 5; i++)
+	    sensitive << I0[i + 16];
+	
+        SC_METHOD(update_regfile_write_reg);
+        for(unsigned i = 0; i < 5; i++)
+            sensitive << M0[i];
+	
+	SC_METHOD(update_regfile_write_data);
+	for(unsigned i = 0; i < 32; i++)
+	    sensitive << M4[i];
+	
+	SC_METHOD(update_regfile_read_data_1);
+	for(unsigned i = 0; i < 32; i++)
+	    sensitive << R0[i];
+	
+	SC_METHOD(update_regfile_read_data_2);
+	for(unsigned i = 0; i < 32; i++)
+	    sensitive << R1[i];
+	
+	SC_METHOD(update_mem_data_address);
+	for(unsigned i = 0; i < 32; i++)
+	    sensitive << AL0[i];
+	
+	SC_METHOD(update_mem_read_data);
+	for(unsigned i = 0; i < 32; i++)
+	    sensitive << DT0[i];
 	
     }
 };
