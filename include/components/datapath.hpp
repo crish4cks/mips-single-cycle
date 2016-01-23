@@ -50,18 +50,20 @@ SC_MODULE(datapath) {
     sc_signal<sc_logic> A1[32];     // from second adder's output to third mux's input (from left)
     sc_signal<sc_logic> DT0[32];    // from data memory's output to last mux's input
     sc_signal<sc_logic> E0[32];     // from sign extender's output to second shifter and second mux inputs
-    sc_signal<sc_logic> I0[32];     // from instruction memory's output to first shifter (from left), control unit, register file, sign extender and ALU control inputs
+    sc_signal<sc_logic> I0[32];     // from instruction memory's output to first shifter (from left), register file, sign extender and ALU control inputs
     sc_signal<sc_logic> M0[5];      // from first mux's output (from left) to register file input
     sc_signal<sc_logic> M1[32];     // from second mux's output (from left) to ALU operand ('B')
     sc_signal<sc_logic> M2[32];     // from third mux's output (from left) to fourth mux's input
     sc_signal<sc_logic> M3[32];     // from fourth mux's output (from left) to PC's input
     sc_signal<sc_logic> M4[32];     // from last mux's output (from left) to register file input
+    sc_signal<sc_logic> OP0[6];     // from instruction memory's output to control unit's input
     sc_signal<sc_logic> P0[32];     // from PC's output to adder and instruction memory inputs
     sc_signal<sc_logic> R0[32];     // from register file's output to ALU operand ('A')
     sc_signal<sc_logic> R1[32];     // from register file's output to second mux and data memory inputs
     sc_signal<sc_logic> S0[32];     // from first shifter's output to fourth mux's input
     sc_signal<sc_logic> S1[32];     // from second shifter's output to second adder's input
     
+    void update_opcode();
     
     // Update debug signals
     void update_program_counter();
@@ -137,7 +139,7 @@ SC_MODULE(datapath) {
 	    instr0.ADDRESS[i](P0[i]);
 	    instr0.DATA[i](I0[i]);
 	    if(i >= 26)
-	        OPCODE[i - 26](I0[i]);     // to the control input
+	        OPCODE[i - 26](OP0[i -26]);     // to the control unit's input
 	}
 	
 	
@@ -162,8 +164,8 @@ SC_MODULE(datapath) {
 	// The second shifter
 	shift1.DIRECTION(ZERO);
 	for(unsigned i = 0; i < 32; i++) {
-	    shift0.INPUT[i](E0[i]);  	    
-	    shift0.OUTPUT[i](S1[i]);
+	    shift1.INPUT[i](E0[i]);  	    
+	    shift1.OUTPUT[i](S1[i]);
 	}
 	
 	
@@ -252,10 +254,15 @@ SC_MODULE(datapath) {
 	dat0.MEMWRITE(MEMWRITE);
 	for(unsigned i = 0; i < 32; i++) {
 	    dat0.ADDRESS[i](AL0[i]);  
-	    dat0.WRITE_DATA[i](DT0[i]);
+	    dat0.WRITE_DATA[i](R1[i]);
+	    dat0.READ_DATA[i](DT0[i]);
 	}
 	
 	
+	
+	SC_METHOD(update_opcode);
+	for(unsigned i = 26; i < 32; i++)
+	    sensitive << I0[i];	
 	
 	SC_METHOD(update_program_counter);
 	for(unsigned i = 0; i < 32; i++)
