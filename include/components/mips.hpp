@@ -70,12 +70,18 @@ SC_MODULE(mips) {
         ctrl0.ALUSRC(ALSRC0);
 	ctrl0.MEMREAD(MR0);
 	ctrl0.MEMWRITE(MW0);
+	ctrl0.MEMTOREG(MTR0);
+	ctrl0.REGDST(RD0);
+	ctrl0.REGWRITE(RW0);
+	ctrl0.BRANCH_SEL(BSEL0);
+	ctrl0.JUMP(J0);	
         for(unsigned i = 0; i < 6; i++) {
 	    if(i < 4)
                 ctrl0.OPERATION[i](OPR0[i]);  
 	    ctrl0.OPCODE[i](OP0[i]);  
 	    ctrl0.FUNCTION_CODE[i](FN0[i]);
 	}
+	ctrl0.Z(Z0);
 	
 	
 	// Datapath
