@@ -10,7 +10,7 @@ SC_MODULE(stimulus_mips) {
     sc_in<bool> CLK;
 
     void StimulusGenerator() {
-        wait(5, SC_NS);
+        //wait(5, SC_NS);
         for(unsigned i = 0; i < getNumInstr(); i++) {
             RST.write(SC_LOGIC_1);
 	    wait();
