@@ -1,5 +1,10 @@
 #include "datapath.hpp"
 
+void datapath::update_opcode() {
+    for(unsigned i = 26; i < 32; i++)
+        OP0[i - 26].write( I0[i].read() );
+} 
+
 void datapath::update_program_counter() {
     for(unsigned i = 0; i < 32; i++)
         PROGRAM_COUNTER[i].write( P0[i].read() );
