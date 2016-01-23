@@ -29,6 +29,7 @@ add_executable(tb_control "test/testbenches/tb_control.cpp")
 add_executable(tb_data_memory "test/testbenches/tb_data_memory.cpp")
 add_executable(tb_instruction_memory "test/testbenches/tb_instruction_memory.cpp")
 add_executable(tb_register_file "test/testbenches/tb_register_file.cpp")
+add_executable(tb_mips "test/testbenches/tb_mips.cpp")
 
 target_link_libraries(tb_not_gate systemc)
 target_link_libraries(tb_and_gate systemc)
@@ -47,6 +48,7 @@ target_link_libraries(tb_control control systemc)
 target_link_libraries(tb_data_memory systemc)
 target_link_libraries(tb_instruction_memory systemc)
 target_link_libraries(tb_register_file systemc)
+target_link_libraries(tb_mips mips datapath control alu_control alu32 alu full_adder systemc)
 
 enable_testing()
 
