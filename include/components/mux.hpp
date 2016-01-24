@@ -32,6 +32,8 @@ SC_MODULE(mux) {
   
     SC_CTOR(mux) {
         assert(data_sz * static_cast<unsigned>(pow(2, n_sel)) == input_sz);
+	for(unsigned i = 0; i < data_sz; i++)
+	    Y[i].initialize(SC_LOGIC_0);
         SC_METHOD(select_data);
 	for(unsigned i = 0; i < input_sz; i++)
             sensitive << A[i];
