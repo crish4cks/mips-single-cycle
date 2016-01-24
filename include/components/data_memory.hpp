@@ -24,15 +24,20 @@ SC_MODULE(data_memory) {
         for(unsigned i = 0; i < D_SIZE; i++)
 	    address[i] = ADDRESS[i].read();
 	
-	read_data = ( mem.at(address.to_uint()), 
-		      mem.at(address.to_uint() + 1), 
-		      mem.at(address.to_uint() + 2), 
-		      mem.at(address.to_uint() + 3) );
+	if(MEMREAD.read() == '1') {
+	    read_data = ( mem.at(address.to_uint()), 
+		          mem.at(address.to_uint() + 1), 
+		          mem.at(address.to_uint() + 2), 
+		          mem.at(address.to_uint() + 3) );
     	
-	for(unsigned i = 0; i < D_SIZE; i++)
-	    if(MEMREAD.read() == '1')
+	    for(unsigned i = 0; i < D_SIZE; i++)
 	        READ_DATA[i].write(read_data[i]);
-	    else READ_DATA[i].write(SC_LOGIC_0);	          
+	    
+	} 
+	else {
+	    for(unsigned i = 0; i < D_SIZE; i++)
+	        READ_DATA[i].write(SC_LOGIC_0);	          
+	}
     }
     
     void write_mem() {
