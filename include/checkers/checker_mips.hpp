@@ -2,6 +2,7 @@
 #define CHECKER_MIPS_HPP
 
 #include <iostream>
+#include <fstream>
 #include <iomanip>
 #include "systemc.h"
 
@@ -32,9 +33,11 @@ SC_MODULE(checker_mips) {
     sc_in<sc_logic> JUMP;
     sc_in<sc_logic> ALU_OPERATION[4];
     sc_in<sc_logic> Z, V;
+    
+    ofstream logger;
 
     void check() {
- 
+
         sc_lv<4> alu_operation;
         sc_lv<5> regfile_read_reg_1, regfile_read_reg_2, regfile_write_reg;
         sc_lv<32> instruction; 
@@ -46,31 +49,31 @@ SC_MODULE(checker_mips) {
         sc_lv<32> regfile_read_data_1; 
         sc_lv<32> regfile_read_data_2;
 
-        cout << setw(7) << "Time";  
-        cout << setw(5) << "CLK";
-        cout << setw(5) << "RST";
-        cout << setw(10) << "INSTRUCTION";
-        cout << setw(17) << "PROGRAM_COUNTER";
-        cout << setw(17) << "REGFILE_READ_REG_1";
-        cout << setw(17) << "REGFILE_READ_REG_2";
-        cout << setw(16) << "REGFILE_WRITE_REG";
-        cout << setw(12) << "REGFILE_WRITE_DATA";
-        cout << setw(13) << "REGFILE_READ_DATA_1";
-        cout << setw(13) << "REGFILE_READ_DATA_2";
-        cout << setw(13) << "MEM_DATA_ADDRESS";
-        cout << setw(13) << "MEM_READ_DATA";
-        cout << setw(13) << "MEM_WRITE_DATA";
-        cout << setw(13) << "ALUSRC";
-        cout << setw(13) << "MEMREAD"; 
-        cout << setw(13) << "MEMWRITE";
-        cout << setw(13) << "MEMTOREG"; 
-        cout << setw(13) << "REGDST"; 
-        cout << setw(13) << "REGWRITE"; 
-        cout << setw(13) << "BRANCH_SEL";
-        cout << setw(13) << "JUMP";
-        cout << setw(13) << "ALU_OPERATION";
-        cout << setw(13) << 'Z';
-        cout << setw(13) << 'V' << endl;
+        logger << setw(7) << "Time";  
+        logger << setw(5) << "CLK";
+        logger << setw(5) << "RST";
+        logger << setw(13) << "INSTRUCTION";
+        logger << setw(17) << "PROGRAM_COUNTER";
+        logger << setw(20) << "REGFILE_READ_REG_1";
+        logger << setw(20) << "REGFILE_READ_REG_2";
+        logger << setw(19) << "REGFILE_WRITE_REG";
+        logger << setw(20) << "REGFILE_WRITE_DATA";
+        logger << setw(21) << "REGFILE_READ_DATA_1";
+        logger << setw(21) << "REGFILE_READ_DATA_2";
+        logger << setw(18) << "MEM_DATA_ADDRESS";
+        logger << setw(15) << "MEM_READ_DATA";
+        logger << setw(16) << "MEM_WRITE_DATA";
+        logger << setw(8) << "ALUSRC";
+        logger << setw(9) << "MEMREAD"; 
+        logger << setw(10) << "MEMWRITE";
+        logger << setw(10) << "MEMTOREG"; 
+        logger << setw(8) << "REGDST"; 
+        logger << setw(10) << "REGWRITE"; 
+        logger << setw(12) << "BRANCH_SEL";
+        logger << setw(6) << "JUMP";
+        logger << setw(15) << "ALU_OPERATION";
+        logger << setw(3) << 'Z';
+        logger << setw(3) << 'V' << endl;
 
 	while(true) {
 	    wait(); // wait one clock cycle
@@ -94,33 +97,37 @@ SC_MODULE(checker_mips) {
                 mem_write_data[i] = MEM_WRITE_DATA[i].read();
 	    }
 	    
-	    cout << setw(7) << sc_time_stamp();
-            cout << setw(3) << CLK.read();
-            cout << setw(5) << RST.read();
+	    logger << setw(7) << sc_time_stamp();
+            logger << setw(3) << CLK.read();
+            logger << setw(5) << RST.read();
 	    
-	    cout << setw(12) << instruction.to_string(SC_HEX_US, false);
-	    cout << setw(12) << program_counter.to_string(SC_HEX_US, false);
-	    cout << setw(11) << regfile_read_reg_1.to_string(SC_HEX_US, false);
-	    cout << setw(17) << regfile_read_reg_2.to_string(SC_HEX_US, false);
-	    cout << setw(17) << regfile_write_reg.to_string(SC_HEX_US, false);
-	    cout << setw(22) << regfile_write_data.to_string(SC_HEX_US, false);
-	    cout << setw(12) << regfile_read_data_1.to_string(SC_HEX_US, false);
-	    cout << setw(13) << regfile_read_data_2.to_string(SC_HEX_US, false);
-	    cout << setw(12) << mem_data_address.to_string(SC_HEX_US, false);
-	    cout << setw(12) << mem_read_data.to_string(SC_HEX_US, false);
-	    cout << setw(12) << mem_write_data.to_string(SC_HEX_US, false);
+	    logger << setw(12) << instruction.to_string(SC_HEX_US, false);
+	    logger << setw(13) << program_counter.to_string(SC_HEX_US, false);
+	    logger << setw(11) << regfile_read_reg_1.to_string(SC_HEX_US, false);
+	    logger << setw(20) << regfile_read_reg_2.to_string(SC_HEX_US, false);
+	    logger << setw(20) << regfile_write_reg.to_string(SC_HEX_US, false);	    
+	    logger << setw(25) << regfile_write_data.to_string(SC_HEX_US, false);	    
+	    logger << setw(20) << regfile_read_data_1.to_string(SC_HEX_US, false);
+	    logger << setw(21) << regfile_read_data_2.to_string(SC_HEX_US, false);
+	    logger << setw(21) << mem_data_address.to_string(SC_HEX_US, false);
+	    logger << setw(18) << mem_read_data.to_string(SC_HEX_US, false);
+	    logger << setw(15) << mem_write_data.to_string(SC_HEX_US, false);
 	    
-	    cout << setw(5) << ALUSRC.read();
-	    cout << setw(5) << MEMREAD.read();
-	    cout << setw(5) << MEMWRITE.read();
-	    cout << setw(5) << MEMTOREG.read();
-	    cout << setw(5) << REGDST.read();
-	    cout << setw(5) << REGWRITE.read();
-	    cout << setw(5) << BRANCH_SEL.read();
-	    cout << setw(5) << JUMP.read();
-	    cout << setw(12) << alu_operation.to_string(SC_HEX_US, false);
-	    cout << setw(5) << Z.read();
-	    cout << setw(5) << V.read();
+	    logger << setw(9) << ALUSRC.read();
+	    logger << setw(8) << MEMREAD.read();
+	    logger << setw(9) << MEMWRITE.read();
+	    logger << setw(10) << MEMTOREG.read();
+	    logger << setw(10) << REGDST.read();
+	    logger << setw(8) << REGWRITE.read();
+	    logger << setw(10) << BRANCH_SEL.read();
+	    logger << setw(12) << JUMP.read();	    
+	    logger << setw(6) << alu_operation.to_string(SC_HEX_US, false);
+	    logger << setw(15) << Z.read();
+	    logger << setw(3) << V.read() << endl;
+	    
+	    // Exit condition
+	    if(regfile_write_reg == sc_lv<5>("00010"))
+	        sc_stop();
         }
     }
 
@@ -128,6 +135,7 @@ SC_MODULE(checker_mips) {
         SC_THREAD(check);
 	sensitive << CLK.pos();
 	dont_initialize();
+	logger.open("sim.log");
     }
 
 };
