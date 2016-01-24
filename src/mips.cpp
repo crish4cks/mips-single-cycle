@@ -32,6 +32,10 @@ void mips::update_jump() {
     JUMP.write( J0.read() );  
 }
 
+void mips::update_z() {
+    Z.write( Z0.read() );  
+}
+
 void mips::update_alu_operation() {
     for(unsigned i = 0; i < 4; i++)
         ALU_OPERATION[i].write( OPR0[i].read() );

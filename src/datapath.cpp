@@ -2,8 +2,13 @@
 
 void datapath::update_opcode() {
     for(unsigned i = 26; i < 32; i++)
-        OP0[i - 26].write( I0[i].read() );
+        OPCODE[i - 26].write( I0[i].read() );
 } 
+
+void datapath::update_funct() {
+    for(unsigned i = 0; i < 6; i++)
+        FUNCT[i].write( I0[i].read() );
+}
 
 void datapath::update_program_counter() {
     for(unsigned i = 0; i < 32; i++)
@@ -53,4 +58,9 @@ void datapath::update_mem_data_address() {
 void datapath::update_mem_read_data() {
     for(unsigned i = 0; i < 32; i++)
         MEM_READ_DATA[i].write( DT0[i].read() );
+}
+
+void datapath::update_mem_write_data() {
+    for(unsigned i = 0; i < 32; i++)
+        MEM_WRITE_DATA[i].write( R1[i].read() );
 }

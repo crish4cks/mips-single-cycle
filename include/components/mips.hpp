@@ -62,6 +62,7 @@ SC_MODULE(mips) {
     void update_branchsel();
     void update_jump();
     void update_alu_operation();
+    void update_z();
     
     
     SC_CTOR(mips) : dp0("DataPath"), ctrl0("ControlUnit") {
@@ -100,8 +101,10 @@ SC_MODULE(mips) {
 	for(unsigned i = 0; i < 32; i++) {
 	    if(i < 4)
 	        dp0.OPERATION[i](OPR0[i]);  
-	    if(i < 6)
+	    if(i < 6) {
+	        dp0.OPCODE[i](OP0[i]);
 	        dp0.FUNCT[i](FN0[i]);
+	    }
 	    
 	    // Update debug signals
             dp0.PROGRAM_COUNTER[i](PROGRAM_COUNTER[i]);
@@ -142,6 +145,9 @@ SC_MODULE(mips) {
 	
         SC_METHOD(update_jump);
 	sensitive << J0;
+	
+	SC_METHOD(update_z);
+	sensitive << Z0;
 	
         SC_METHOD(update_alu_operation);
 	for(unsigned i = 0; i < 4; i++)
