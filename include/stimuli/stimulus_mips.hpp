@@ -11,11 +11,17 @@ SC_MODULE(stimulus_mips) {
 
     void StimulusGenerator() {
         //wait(5, SC_NS);
+        /*
         for(unsigned i = 0; i < getNumInstr(); i++) {
             RST.write(SC_LOGIC_1);
 	    wait();
         }	
         sc_stop();
+        */
+	while(true) {
+	    RST.write(SC_LOGIC_1);
+	    wait();  
+	}
     }
   
     SC_CTOR(stimulus_mips) {
@@ -24,7 +30,7 @@ SC_MODULE(stimulus_mips) {
         sensitive << CLK.pos();
 	dont_initialize();
     }
-    
+    /*
     private:
       
         // counts the number of instructions by reading rom.txt
@@ -40,6 +46,7 @@ SC_MODULE(stimulus_mips) {
 	    else cout << "Unable to open rom.txt in read mode!";
 	    return i / 4;
         }        
+    */
 };
 
 #endif
