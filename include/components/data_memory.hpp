@@ -58,13 +58,11 @@ SC_MODULE(data_memory) {
     SC_CTOR(data_memory) {
         assert(addr_space <= D_SIZE);
 	dim = static_cast<unsigned>(pow(2, addr_space));
-        mem.init(dim);
-	this->init();
+        mem.init(dim);	
 	SC_METHOD(reset);
 	sensitive << RST;
 	SC_METHOD(read_mem);
 	sensitive << CLK.neg();
-	dont_initialize();
         SC_METHOD(write_mem);
 	sensitive << CLK.pos();	
     }
@@ -72,13 +70,6 @@ SC_MODULE(data_memory) {
     private:
         sc_vector<sc_lv<8> > mem;
 	unsigned dim;
-  
-	void init() {
-            for(unsigned i = 0; i < dim; i++) {
-	        mem.at(i) = sc_lv<8>("00000000");
-	        READ_DATA[i].initialize(SC_LOGIC_0);
-	    }
-        }
 	
 };
 
