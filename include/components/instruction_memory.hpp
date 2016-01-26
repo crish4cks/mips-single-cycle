@@ -10,16 +10,16 @@
 
 using namespace std;
 
-const unsigned MAX_SIZE = 32;
+const unsigned I_SIZE = 32;
 
-template <unsigned addr_space = MAX_SIZE>
+template <unsigned addr_space = I_SIZE>
 SC_MODULE(instruction_memory) {
-    sc_in<sc_logic> ADDRESS[MAX_SIZE];
-    sc_out<sc_logic> DATA[MAX_SIZE];
+    sc_in<sc_logic> ADDRESS[I_SIZE];
+    sc_out<sc_logic> DATA[I_SIZE];
   
     void getInstruction() {
-        sc_lv<MAX_SIZE> address, instruction;
-        for(unsigned i = 0; i < MAX_SIZE; i++)
+        sc_lv<I_SIZE> address, instruction;
+        for(unsigned i = 0; i < I_SIZE; i++)
 	    address[i] = ADDRESS[i].read();
 	
         instruction = ( mem.at(address.to_uint()), 
@@ -27,18 +27,18 @@ SC_MODULE(instruction_memory) {
                         mem.at(address.to_uint() + 2), 
                         mem.at(address.to_uint() + 3) );
 	
-	for(unsigned i = 0; i < MAX_SIZE; i++)
+	for(unsigned i = 0; i < I_SIZE; i++)
 	    DATA[i].write(instruction[i]);          
     }
   
     SC_CTOR(instruction_memory) {
-        assert(addr_space <= MAX_SIZE);
+        assert(addr_space <= I_SIZE);
 	dim = static_cast<unsigned>(pow(2, addr_space));
         mem.init(dim);
 	this->init();
 	this->load();
         SC_METHOD(getInstruction);
-	for(unsigned i = 0; i < MAX_SIZE; i++)
+	for(unsigned i = 0; i < I_SIZE; i++)
 	    sensitive << ADDRESS[i];
 	dont_initialize();
     }  
