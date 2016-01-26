@@ -1,7 +1,7 @@
 ### What is this repository for? ###
 
 * A very simple implementation of the MIPS Single Cycle 32 bit architecture
-* Version: there's no version, since the project is still incomplete
+* Version: 0.1-beta1
 
 ### What do I need to compile/run the code? ###
 * A Linux distro (i.e. Debian GNU/Linux x86_64)
@@ -74,7 +74,8 @@ If you want to keep clean the build directory, you can use this simple bash scri
            Makefile \
            tb_* \
            Testing \
-           *.vcd
+           *.vcd \
+           *.log
 
 ### Who do I talk to? ###
 
