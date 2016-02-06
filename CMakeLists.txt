@@ -1,8 +1,8 @@
 cmake_minimum_required (VERSION 2.6)
 
-include_directories ("include/components")
-include_directories ("include/stimuli")
-include_directories ("include/checkers")
+include_directories ("include")
+include_directories ("test/stimuli")
+include_directories ("test/checkers")
 
 add_library(full_adder "src/full_adder.cpp")
 add_library(alu "src/alu.cpp")
