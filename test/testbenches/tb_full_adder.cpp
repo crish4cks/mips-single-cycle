@@ -23,7 +23,7 @@ int sc_main(int argc, char* argv[]) {
     // Check the number of arguments passed
     if(argc != 4) {
         
-        // Instatiate the stimulus generator
+        // Instantiate the stimulus generator
         stimulus_full_adder stim("StimGen");
     
         // Assign signals
@@ -33,7 +33,7 @@ int sc_main(int argc, char* argv[]) {
         stim.CIN(CINsig);
       
 	
-	// Instatiate the checker
+	// Instantiate the checker
         checker_full_adder chk("Checker");
     
         // Assign signals

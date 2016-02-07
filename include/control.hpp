@@ -1,3 +1,15 @@
+//
+//   Control
+//
+//   The supported instructions are the following ones:
+//   - R-type
+//   - Add immediate (addi)
+//   - Load word (lw) 
+//   - Store word (sw)
+//   - Branch on equal (beq)
+//   - Jump (j) 
+//
+
 #ifndef CONTROL_HPP
 #define CONTROL_HPP
 

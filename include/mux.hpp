@@ -1,3 +1,11 @@
+//
+//   Generic Multiplexer
+//
+//   n_sel: the number of selection's bits
+//   data_sz: the size in bits of the data to be selected
+//   input_sz: the size of the input array (contains all the inputs)
+//
+
 #ifndef MUX_HPP
 #define MUX_HPP
 
@@ -24,6 +32,7 @@ SC_MODULE(mux) {
 	for(unsigned i = 0; i < input_sz; i++)
 	    a[i] = A[i].read();
 	
+	// Select the correct portion of input bits and put them in output
 	y = a.range(data_sz * (sel.to_uint() + 1) - 1, data_sz * sel.to_uint());
 	
 	for(unsigned i = 0; i < data_sz; i++)

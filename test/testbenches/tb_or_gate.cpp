@@ -28,7 +28,7 @@ int sc_main(int argc, char* argv[]) {
     // Check the number of arguments passed
     if(argc != 2) {
       
-        // Instatiate the stimulus generator
+        // Instantiate the stimulus generator
         stimulus_or_gate stim("StimGen");
     
         // Assign signals
@@ -36,7 +36,7 @@ int sc_main(int argc, char* argv[]) {
 	for(unsigned i = 0; i < 3; i++)
             stim.A[i](Asig[i]);
       
-	// Instatiate the checker
+	// Instantiate the checker
         checker_or_gate chk("Checker");
     
         // Assign signals

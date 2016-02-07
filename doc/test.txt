@@ -1,8 +1,8 @@
         addi $s2, $s2, 5     // $s2 = $s2 + 5 = 5
         addi $t2, $t2, 20    // $t2 = $t2 + 20 = 20
-L1:     lw $t0, 12($t1)      // $t0 = MEM[12/4]
+L1:     lw $t0, 12($t1)      // $t0 = MEM[3]
         add $t0, $s2, $t0    // $t0 = $s2 + $t0
         beq $t0, $t2, EXIT   // if ($t0 == $t2) goto EXIT
-        sw $t0, 12($t1)      // MEM[12/4] = $t0
+        sw $t0, 12($t1)      // MEM[3] = $t0
         j L1                 // jump to L1
 EXIT:   addi $v0, $v0, 10    // exit condition

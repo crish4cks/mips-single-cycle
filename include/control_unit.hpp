@@ -1,3 +1,9 @@
+//
+//   Control Unit
+//
+//   It's composed by the 'Control' plus the 'ALU Control'
+//
+
 #ifndef CONTROL_UNIT_HPP
 #define CONTROL_UNIT_HPP
 

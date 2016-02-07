@@ -35,7 +35,7 @@ int sc_main(int argc, char* argv[]) {
     // Check the number of arguments passed
     if(argc != 3) {
       
-        // Instatiate the stimulus generator
+        // Instantiate the stimulus generator
         stimulus_mux stim("StimGen");
     
         // Assign signals
@@ -45,7 +45,7 @@ int sc_main(int argc, char* argv[]) {
 	stim.SEL[0](SELsig[0]);
 	stim.SEL[1](SELsig[1]);
       
-	// Instatiate the checker
+	// Instantiate the checker
         checker_mux chk("Checker");
     
         // Assign signals

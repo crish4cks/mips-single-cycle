@@ -84,9 +84,10 @@ SC_MODULE(datapath) {
                         pc0("ProgramCounter"), regf0("RegisterFile"), signext0("SignExtender"),
                         shift0("Shifter0"), shift1("Shifter1") {
 	
-	// Initializes the signal to one (used for the LOAD input signal of the program counter)
+	// Initializes the signal to '1' (used for the LOAD input signal of the program counter)
 	ONE.write(SC_LOGIC_1);
 	
+	// Initializes some input signals to '0'
 	ZERO.write(SC_LOGIC_0);
 	
 	// Initializes the signal to four (used by the first adder to update the program counter)
@@ -139,8 +140,6 @@ SC_MODULE(datapath) {
 	for(unsigned i = 0; i < 32; i++) {
 	    instr0.ADDRESS[i](P0[i]);
 	    instr0.DATA[i](I0[i]);
-	    //if(i >= 26)
-	    //    OPCODE[i - 26](OP0[i -26]);     // to the control unit's input
 	}
 	
 	
