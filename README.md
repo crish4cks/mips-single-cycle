@@ -1,7 +1,7 @@
 ### What is this repository for? ###
 
 * A very simple implementation of the MIPS Single Cycle 32 bit architecture
-* Version: 0.1-beta1
+* Version: 0.1 (stable)
 
 ### What do I need to compile/run the code? ###
 * A Linux distro (i.e. Debian GNU/Linux x86_64)
