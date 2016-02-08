@@ -61,6 +61,13 @@ At this point in the current directory (~/mips-single-cycle/build) you will find
 
     ./tb_mux
 
+In order to execute the MIPS' simulation you must launch the corresponding testbench:
+
+    ./tb_mips
+
+For the simulation will be used the instructions present into the file called "rom.txt" (located in ~/mips-single-cycle/test/data). The result of the simulation will be written into "sim.log" (into the current directory).
+By default a simple test is already present (for details see the doc), but you can simulate your own program by overwriting the content of rom.txt.
+
 If you want to keep clean the build directory, you can use this simple bash script:
     
     # Clean the 'build' directory
@@ -75,7 +82,7 @@ If you want to keep clean the build directory, you can use this simple bash scri
            tb_* \
            Testing \
            *.vcd \
-           *.log
+           sim.log
 
 ### Who do I talk to? ###
 
