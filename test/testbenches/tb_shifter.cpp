@@ -30,7 +30,7 @@ int sc_main(int argc, char* argv[]) {
     // Check the number of arguments passed
     if(argc != 3) {
       
-        // Instatiate the stimulus generator
+        // Instantiate the stimulus generator
         stimulus_shifter stim("StimGen");
     
         // Assign signals
@@ -39,7 +39,7 @@ int sc_main(int argc, char* argv[]) {
             stim.INPUT[i](INPUTsig[i]); 	    
 	stim.DIRECTION(DIRECTIONsig);
       	
-	// Instatiate the checker
+	// Instantiate the checker
         checker_shifter chk("Checker");
     
         // Assign signals

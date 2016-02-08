@@ -21,14 +21,14 @@ int sc_main(int argc, char* argv[]) {
     // Check the number of arguments passed
     if(argc != 2) {
       
-        // Instatiate the stimulus generator
+        // Instantiate the stimulus generator
         stimulus_not_gate stim("StimGen");
     
         // Assign signals
         stim.CLK(TestCLK);
         stim.A(Asig);
       
-	// Instatiate the checker
+	// Instantiate the checker
         checker_not_gate chk("Checker");
     
         // Assign signals
@@ -41,7 +41,7 @@ int sc_main(int argc, char* argv[]) {
         sc_trace_file *fp;          
     
         // Create (and open in write mode) a .vcd file
-        fp = sc_create_vcd_trace_file("and_gate");  
+        fp = sc_create_vcd_trace_file("not_gate");  
     
         // Set tracing resolution
         fp->set_time_unit(1, SC_NS);          

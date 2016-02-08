@@ -1,3 +1,10 @@
+//
+//   Instruction Memory
+//
+//   You can load a custom set of instructions by overwriting 
+//   the content of the file called "rom.txt"
+//
+
 #ifndef INSTRUCTION_MEMORY_HPP
 #define INSTRUCTION_MEMORY_HPP
 
@@ -65,7 +72,7 @@ SC_MODULE(instruction_memory) {
                 }
 		mem_file.close();
 	    }    
-	    else cout << "Unable to open the file in read mode!";
+	    else cout << "Unable to open rom.txt in read mode!";
         }
 };
 

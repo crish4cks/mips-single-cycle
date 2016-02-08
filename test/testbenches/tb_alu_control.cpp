@@ -31,7 +31,7 @@ int sc_main(int argc, char* argv[]) {
     // Check the number of arguments passed
     if(argc != 3) {
       
-        // Instatiate the stimulus generator
+        // Instantiate the stimulus generator
         stimulus_alu_control stim("StimGen");
     
         // Assign signals
@@ -41,7 +41,7 @@ int sc_main(int argc, char* argv[]) {
         for(unsigned i = 0; i < 6; i++)
             stim.FUNCTION_CODE[i](FUNCTION_CODEsig[i]);
       	
-	// Instatiate the checker
+	// Instantiate the checker
         checker_alu_control chk("Checker");
     
         // Assign signals

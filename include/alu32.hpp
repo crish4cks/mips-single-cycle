@@ -1,3 +1,15 @@
+//
+//   32 bit ALU
+//
+//   A_INV  B_NEG  OPERATION |  Action performed by the ALU
+//   0      0      00        |        AND
+//   0      0      01        |        OR
+//   0      0      10        |        ADD
+//   0      1      10        |        SUB
+//   0      1      11        |        SLT (set on less than)
+//   1      1      00        |        NOR
+//
+
 #ifndef ALU32_HPP
 #define ALU32_HPP
 
@@ -12,15 +24,14 @@ SC_MODULE(alu32) {
     sc_in<sc_logic> A[32], B[32], A_INV, B_NEG;
     sc_in<sc_logic> OPERATION[2];
     sc_out<sc_logic> RES[32], Z, V, COUT;
-    
-  
+      
     // Declaration of the components
     not_gate not0;
     or_gate<32> or0;
     xor_gate<2> xor0;
     sc_vector<alu> alu_block;
     
-    // Signals for connections between components
+    // Signals for connections between components (the SET array is used only to handle open wires)
     sc_signal<sc_logic> N0, C[32], N1[32], SET[31], ZERO;
     sc_signal<sc_logic> SET0;
     
@@ -32,7 +43,7 @@ SC_MODULE(alu32) {
     
     SC_CTOR(alu32) : not0("Not0"), or0("Or0"), xor0("Xor0"), alu_block("AluBlock", 32) {
          
-        // Initializes the signal to zero (used for the alu's LESS input)
+        // Initializes the signal to zero (used for the ALU's LESS input)
         ZERO.write(SC_LOGIC_0);
       
         alu_block.at(0).A(A[0]);
@@ -83,20 +94,17 @@ SC_MODULE(alu32) {
 	or0.Y(N0);
 	not0.A(N0);
 	not0.Y(Z);
-	
-	
+		
 	// Overflow flag
 	xor0.A[0](C[30]);
 	xor0.A[1](C[31]);
 	xor0.Y(V);
       
 	
-	// Update the result
 	SC_METHOD(update_res);
 	for(unsigned i = 0; i < 32; i++)
             sensitive << N1[i];
 	
-	// Update the carry-out
 	SC_METHOD(update_cout);
 	sensitive << C[31];
 	

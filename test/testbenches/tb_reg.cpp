@@ -32,7 +32,7 @@ int sc_main(int argc, char* argv[]) {
     // Check the number of arguments passed
     if(argc != 4) {
       
-        // Instatiate the stimulus generator
+        // Instantiate the stimulus generator
         stimulus_reg stim("StimGen");
     
         // Assign signals
@@ -42,7 +42,7 @@ int sc_main(int argc, char* argv[]) {
 	stim.RST(RSTsig);
 	stim.LOAD(LOADsig);
       	
-	// Instatiate the checker
+	// Instantiate the checker
         checker_reg chk("Checker");
     
         // Assign signals

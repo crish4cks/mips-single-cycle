@@ -19,6 +19,7 @@ SC_MODULE(data_memory) {
 	        mem.at(i) = sc_lv<8>("00000000");
     }
     
+    // Read the memory on falling edge
     void read_mem() {
         sc_lv<D_SIZE> address, read_data;
         for(unsigned i = 0; i < D_SIZE; i++)
@@ -40,6 +41,7 @@ SC_MODULE(data_memory) {
 	}
     }
     
+    // Write the memory on rising edge
     void write_mem() {
         sc_lv<32> address, write_data;
 	for(unsigned i = 0; i < D_SIZE; i++) {
