@@ -1,0 +1,677 @@
+This is pdfTeX, Version 3.14159265-2.6-1.40.15 (TeX Live 2014) (preloaded format=pdflatex 2016.2.7)  17 FEB 2016 15:52
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**Report.tex
+(./Report.tex
+LaTeX2e <2011/06/27>
+Babel <3.9k> and hyphenation patterns for 77 languages loaded.
+(/usr/share/texlive/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2007/10/19 v1.4h Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/bk11.clo
+File: bk11.clo 2007/10/19 v1.4h Standard LaTeX file (size option)
+)
+\c@part=\count79
+\c@chapter=\count80
+\c@section=\count81
+\c@subsection=\count82
+\c@subsubsection=\count83
+\c@paragraph=\count84
+\c@subparagraph=\count85
+\c@figure=\count86
+\c@table=\count87
+\abovecaptionskip=\skip41
+\belowcaptionskip=\skip42
+\bibindent=\dimen102
+)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2014/03/24 3.9k The Babel package
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel-english/english.ldf
+Language: english 2012/08/20 v3.3p English support from the babel system
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.def
+File: babel.def 2014/03/24 3.9k Babel common definitions
+\babel@savecnt=\count88
+\U@D=\dimen103
+)
+\l@canadian = a dialect from \language\l@american 
+\l@australian = a dialect from \language\l@british 
+\l@newzealand = a dialect from \language\l@british 
+))
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2008/03/30 v1.1d Input encoding file
+\inpenc@prehook=\toks14
+\inpenc@posthook=\toks15
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/latin1.def
+File: latin1.def 2008/03/30 v1.1d Input encoding file
+))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2013/01/14 v2.14 AMS math features
+\@mathmargin=\skip43
+
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2000/06/29 v2.01
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0
+\@emptytoks=\toks16
+\ex@=\dimen104
+))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d
+\pmbraise@=\dimen105
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 1999/12/14 v2.01 operator names
+)
+\inf@bad=\count89
+LaTeX Info: Redefining \frac on input line 210.
+\uproot@=\count90
+\leftroot@=\count91
+LaTeX Info: Redefining \overline on input line 306.
+\classnum@=\count92
+\DOTSCASE@=\count93
+LaTeX Info: Redefining \ldots on input line 378.
+LaTeX Info: Redefining \dots on input line 381.
+LaTeX Info: Redefining \cdots on input line 466.
+\Mathstrutbox@=\box26
+\strutbox@=\box27
+\big@size=\dimen106
+LaTeX Font Info:    Redeclaring font encoding OML on input line 566.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 567.
+\macc@depth=\count94
+\c@MaxMatrixCols=\count95
+\dotsspace@=\muskip10
+\c@parentequation=\count96
+\dspbrk@lvl=\count97
+\tag@help=\toks17
+\row@=\count98
+\column@=\count99
+\maxfields@=\count100
+\andhelp@=\toks18
+\eqnshift@=\dimen107
+\alignsep@=\dimen108
+\tagshift@=\dimen109
+\tagwidth@=\dimen110
+\totwidth@=\dimen111
+\lineht@=\dimen112
+\@envbody=\toks19
+\multlinegap=\skip44
+\multlinetaggap=\skip45
+\mathdisplay@stack=\toks20
+LaTeX Info: Redefining \[ on input line 2665.
+LaTeX Info: Redefining \] on input line 2666.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 1999/02/16 v1.0f Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 1999/03/16 v1.13 key=value parser (DPC)
+\KV@toks@=\toks21
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2009/02/05 v1.0o Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 1999/03/16 v1.09 sin cos tan (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/graphics.cfg
+File: graphics.cfg 2010/04/23 v1.9 graphics configuration of TeX Live
+)
+Package graphics Info: Driver file: pdftex.def on input line 91.
+
+(/usr/share/texlive/texmf-dist/tex/latex/pdftex-def/pdftex.def
+File: pdftex.def 2011/05/27 v0.06d Graphics/color for pdfTeX
+
+(/usr/share/texlive/texmf-dist/tex/generic/oberdiek/infwarerr.sty
+Package: infwarerr 2010/04/08 v1.3 Providing info/warning/error messages (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/oberdiek/ltxcmds.sty
+Package: ltxcmds 2011/11/09 v1.22 LaTeX kernel commands for general use (HO)
+)
+\Gread@gobject=\count101
+))
+\Gin@req@height=\dimen113
+\Gin@req@width=\dimen114
+)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip11
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/adjustbox.sty
+Package: adjustbox 2012/05/21 v1.0 Adjusting TeX boxes (trim, clip, ...)
+
+(/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+Package: xkeyval 2012/10/14 v2.6b package option processing (HA)
+
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+\XKV@toks=\toks22
+\XKV@tempa@toks=\toks23
+\XKV@depth=\count102
+File: xkeyval.tex 2012/10/14 v2.6b key=value parser (HA)
+))
+(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/adjcalc.sty
+Package: adjcalc 2012/05/16 v1.1 Provides advanced setlength with multiple back
+-ends (calc, etex, pgfmath)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/trimclip.sty
+Package: trimclip 2012/05/16 v1.0 Trim and clip general TeX material
+
+(/usr/share/texlive/texmf-dist/tex/latex/collectbox/collectbox.sty
+Package: collectbox 2012/05/17 v0.4b Collect macro arguments as boxes
+\collectedbox=\box28
+)
+\tc@llx=\dimen115
+\tc@lly=\dimen116
+\tc@urx=\dimen117
+\tc@ury=\dimen118
+Package trimclip Info: Using driver 'tc-pdftex.def'.
+
+(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/tc-pdftex.def
+File: tc-pdftex.def 2012/05/13 v1.0 Clipping driver for pdftex
+))
+\adjbox@Width=\dimen119
+\adjbox@Height=\dimen120
+\adjbox@Depth=\dimen121
+\adjbox@Totalheight=\dimen122
+
+(/usr/share/texlive/texmf-dist/tex/latex/ifoddpage/ifoddpage.sty
+Package: ifoddpage 2011/09/13 v1.0 Conditionals for odd/even page detection
+\c@checkoddpage=\count103
+)
+(/usr/share/texlive/texmf-dist/tex/latex/varwidth/varwidth.sty
+Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
+\@vwid@box=\box29
+\sift@deathcycles=\count104
+\@vwid@loff=\dimen123
+\@vwid@roff=\dimen124
+))
+(/usr/share/texlive/texmf-dist/tex/latex/mdwtools/footnote.sty
+Package: footnote 1997/01/28 1.13 Save footnotes around boxes
+\fn@notes=\box30
+\fn@width=\dimen125
+)
+(/usr/share/texlive/texmf-dist/tex/latex/oberdiek/pdflscape.sty
+Package: pdflscape 2008/08/11 v0.10 Display of landscape pages in PDF (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/lscape.sty
+Package: lscape 2000/10/22 v3.01 Landscape Pages (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/oberdiek/ifpdf.sty
+Package: ifpdf 2011/01/30 v2.3 Provides the ifpdf switch (HO)
+Package ifpdf Info: pdfTeX in PDF mode is detected.
+)
+Package pdflscape Info: Auto-detected driver: pdftex on input line 80.
+
+(/usr/share/texlive/texmf-dist/tex/generic/ifxetex/ifxetex.sty
+Package: ifxetex 2010/09/12 v0.6 Provides ifxetex conditional
+))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2010/09/12 v5.6 Page Geometry
+
+(/usr/share/texlive/texmf-dist/tex/generic/oberdiek/ifvtex.sty
+Package: ifvtex 2010/03/01 v1.5 Detect VTeX and its facilities (HO)
+Package ifvtex Info: VTeX not detected.
+)
+\Gm@cnth=\count105
+\Gm@cntv=\count106
+\c@Gm@tempcnt=\count107
+\Gm@bindingoffset=\dimen126
+\Gm@wd@mp=\dimen127
+\Gm@odd@mp=\dimen128
+\Gm@even@mp=\dimen129
+\Gm@layoutwidth=\dimen130
+\Gm@layoutheight=\dimen131
+\Gm@layouthoffset=\dimen132
+\Gm@layoutvoffset=\dimen133
+\Gm@dimlist=\toks24
+)
+(/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
+\fancy@headwidth=\skip46
+\f@ncyO@elh=\skip47
+\f@ncyO@erh=\skip48
+\f@ncyO@olh=\skip49
+\f@ncyO@orh=\skip50
+\f@ncyO@elf=\skip51
+\f@ncyO@erf=\skip52
+\f@ncyO@olf=\skip53
+\f@ncyO@orf=\skip54
+)
+(/usr/share/texlive/texmf-dist/tex/latex/abstract/abstract.sty
+Package: abstract 2009/06/08 v1.2a configurable abstracts
+\abstitleskip=\skip55
+\absleftindent=\skip56
+\absrightindent=\skip57
+\absparindent=\skip58
+\absparsep=\skip59
+) (./Report.aux)
+\openout1 = `Report.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+
+(/usr/share/texlive/texmf-dist/tex/context/base/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count108
+\scratchdimen=\dimen134
+\scratchbox=\box31
+\nofMPsegments=\count109
+\nofMParguments=\count110
+\everyMPshowfont=\toks25
+\MPscratchCnt=\count111
+\MPscratchDim=\dimen135
+\MPnumerator=\count112
+\makeMPintoPDFobject=\count113
+\everyMPtoPDFconversion=\toks26
+) (/usr/share/texlive/texmf-dist/tex/generic/oberdiek/pdftexcmds.sty
+Package: pdftexcmds 2011/11/29 v0.20 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/usr/share/texlive/texmf-dist/tex/generic/oberdiek/ifluatex.sty
+Package: ifluatex 2010/03/01 v1.3 Provides the ifluatex switch (HO)
+Package ifluatex Info: LuaTeX not detected.
+)
+Package pdftexcmds Info: LuaTeX not detected.
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/oberdiek/epstopdf-base.sty
+Package: epstopdf-base 2010/02/09 v2.5 Base part for package epstopdf
+
+(/usr/share/texlive/texmf-dist/tex/latex/oberdiek/grfext.sty
+Package: grfext 2010/08/19 v1.1 Manage graphics extensions (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/oberdiek/kvdefinekeys.sty
+Package: kvdefinekeys 2011/04/07 v1.3 Define keys (HO)
+))
+(/usr/share/texlive/texmf-dist/tex/latex/oberdiek/kvoptions.sty
+Package: kvoptions 2011/06/30 v3.11 Key value format for package options (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/oberdiek/kvsetkeys.sty
+Package: kvsetkeys 2012/04/25 v1.16 Key value parser (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/oberdiek/etexcmds.sty
+Package: etexcmds 2011/02/16 v1.5 Avoid name clashes with e-TeX commands (HO)
+Package etexcmds Info: Could not find \expanded.
+(etexcmds)             That can mean that you are not using pdfTeX 1.50 or
+(etexcmds)             that some package has redefined \expanded.
+(etexcmds)             In the latter case, load this package earlier.
+)))
+Package grfext Info: Graphics extension search list:
+(grfext)             [.png,.pdf,.jpg,.mps,.jpeg,.jbig2,.jb2,.PNG,.PDF,.JPG,.JPE
+G,.JBIG2,.JB2,.eps]
+(grfext)             \AppendGraphicsExtensions on input line 452.
+
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: twoside 
+* h-part:(L,W,R)=(71.13188pt, 455.24411pt, 71.13188pt)
+* v-part:(T,H,B)=(99.58464pt, 674.33032pt, 71.13188pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=455.24411pt
+* \textheight=674.33032pt
+* \oddsidemargin=-1.1381pt
+* \evensidemargin=-1.1381pt
+* \topmargin=-41.59085pt
+* \headheight=15.0pt
+* \headsep=56.9055pt
+* \topskip=11.0pt
+* \footskip=42.67912pt
+* \marginparwidth=106.0pt
+* \marginparsep=7.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidetrue
+* \@mparswitchtrue
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+LaTeX Font Info:    Try loading font information for U+msa on input line 39.
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Try loading font information for U+msb on input line 39.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) [1
+
+
+{/usr/share/texlive/texmf-dist/fonts/map/pdftex/updmap/pdftex.map}] [2
+
+] (./Report.toc)
+\tf@toc=\write3
+\openout3 = `Report.toc'.
+
+ [3]
+[4
+
+] (./Report.lot)
+\tf@lot=\write4
+\openout4 = `Report.lot'.
+
+ [5] [6
+
+] (./Report.lof)
+\tf@lof=\write5
+\openout5 = `Report.lof'.
+
+ [7] [8
+
+] [1
+
+] [2
+
+]
+Chapter 1.
+[3] [4
+
+]
+Chapter 2.
+<./img/mips_single_cycle.png, id=50, 891.33pt x 539.01375pt>
+File: ./img/mips_single_cycle.png Graphic file (type png)
+
+<use ./img/mips_single_cycle.png>
+Package pdftex.def Info: ./img/mips_single_cycle.png used on input line 75.
+(pdftex.def)             Requested size: 445.66391pt x 269.50621pt.
+LaTeX Font Info:    Try loading font information for OMS+cmr on input line 81.
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/omscmr.fd
+File: omscmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+)
+LaTeX Font Info:    Font shape `OMS/cmr/m/n' in size <10.95> not available
+(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 81.
+ [5 <./img/mips_single_cycle.png>] <./img/instructions_format.png, id=57, 636.3
+775pt x 288.07625pt>
+File: ./img/instructions_format.png Graphic file (type png)
+
+<use ./img/instructions_format.png>
+Package pdftex.def Info: ./img/instructions_format.png used on input line 97.
+(pdftex.def)             Requested size: 222.73546pt x 100.82819pt.
+ [6 <./img/instructions_format.png>]
+Chapter 3.
+<./img/logic_gates.png, id=61, 972.10236pt x 298.9994pt>
+File: ./img/logic_gates.png Graphic file (type png)
+
+<use ./img/logic_gates.png>
+Package pdftex.def Info: ./img/logic_gates.png used on input line 117.
+(pdftex.def)             Requested size: 291.63295pt x 89.7005pt.
+
+<./img/full_adder.png, id=62, 267.82411pt x 189.88588pt>
+File: ./img/full_adder.png Graphic file (type png)
+
+<use ./img/full_adder.png>
+Package pdftex.def Info: ./img/full_adder.png used on input line 127.
+(pdftex.def)             Requested size: 80.34784pt x 56.96619pt.
+ [7
+
+ <./img/logic_gates.png> <./img/full_adder.png>]
+<./img/mux.png, id=66, 464.79529pt x 209.7247pt>
+File: ./img/mux.png Graphic file (type png)
+ <use ./img/mux.png>
+Package pdftex.def Info: ./img/mux.png used on input line 138.
+(pdftex.def)             Requested size: 139.43965pt x 62.9179pt.
+ [8 <./img/mux.png>] <./img/alu.png, id=70, 344.34529pt x 303.2506pt>
+File: ./img/alu.png Graphic file (type png)
+ <use ./img/alu.png>
+Package pdftex.def Info: ./img/alu.png used on input line 179.
+(pdftex.def)             Requested size: 103.30437pt x 90.97588pt.
+
+<./img/alu_structural.png, id=71, 2938.98pt x 1256.93118pt>
+File: ./img/alu_structural.png Graphic file (type png)
+
+<use ./img/alu_structural.png>
+Package pdftex.def Info: ./img/alu_structural.png used on input line 196.
+(pdftex.def)             Requested size: 499.62pt x 213.67548pt.
+
+Overfull \hbox (44.37589pt too wide) in paragraph at lines 196--197
+ [][] 
+ []
+
+[9 <./img/alu.png> <./img/alu_structural.png>]
+<./img/alu32.png, id=75, 342.92824pt x 303.2506pt>
+File: ./img/alu32.png Graphic file (type png)
+ <use ./img/alu32.png>
+Package pdftex.def Info: ./img/alu32.png used on input line 207.
+(pdftex.def)             Requested size: 102.87926pt x 90.97588pt.
+
+<./img/alu32_structural.png, id=76, 1642.37117pt x 982.02176pt>
+File: ./img/alu32_structural.png Graphic file (type png)
+
+<use ./img/alu32_structural.png>
+Package pdftex.def Info: ./img/alu32_structural.png used on input line 215.
+(pdftex.def)             Requested size: 410.5918pt x 245.50484pt.
+LaTeX Font Info:    Try loading font information for OML+cmr on input line 220.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/omlcmr.fd
+File: omlcmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+)
+LaTeX Font Info:    Font shape `OML/cmr/m/n' in size <9> not available
+(Font)              Font shape `OML/cmm/m/it' tried instead on input line 220.
+
+Underfull \hbox (badness 10000) in paragraph at lines 211--222
+
+ []
+
+[10 <./img/alu32.png> <./img/alu32_structural.png>]
+<./img/shifter.png, id=82, 442.12236pt x 164.37883pt>
+File: ./img/shifter.png Graphic file (type png)
+ <use ./img/shifter.png>
+Package pdftex.def Info: ./img/shifter.png used on input line 250.
+(pdftex.def)             Requested size: 132.63773pt x 49.31403pt.
+
+<./img/sign_extender.png, id=83, 376.93765pt x 164.37883pt>
+File: ./img/sign_extender.png Graphic file (type png)
+
+<use ./img/sign_extender.png>
+Package pdftex.def Info: ./img/sign_extender.png used on input line 260.
+(pdftex.def)             Requested size: 113.08215pt x 49.31403pt.
+LaTeX Font Info:    Font shape `OML/cmr/m/n' in size <10.95> not available
+(Font)              Font shape `OML/cmm/m/it' tried instead on input line 265.
+ [11 <./img/shifter.png> <./img/sign_extender.png>] <./img/decoder.png, id=90, 
+344.34529pt x 187.05176pt>
+File: ./img/decoder.png Graphic file (type png)
+
+<use ./img/decoder.png>
+Package pdftex.def Info: ./img/decoder.png used on input line 272.
+(pdftex.def)             Requested size: 103.30437pt x 56.11595pt.
+ <./img/reg.png, id=91, 323.08942pt x 208.30765pt>
+File: ./img/reg.png Graphic file (type png)
+
+<use ./img/reg.png>
+Package pdftex.def Info: ./img/reg.png used on input line 286.
+(pdftex.def)             Requested size: 96.92757pt x 62.49277pt.
+ [12 <./img/decoder.png> <./img/reg.png>]
+<./img/register_file.png, id=96, 409.53pt x 263.57294pt>
+File: ./img/register_file.png Graphic file (type png)
+
+<use ./img/register_file.png>
+Package pdftex.def Info: ./img/register_file.png used on input line 297.
+(pdftex.def)             Requested size: 122.85994pt x 79.07248pt.
+
+<./img/regfile_read_structural.png, id=97, 1822.33765pt x 715.6147pt>
+File: ./img/regfile_read_structural.png Graphic file (type png)
+
+<use ./img/regfile_read_structural.png>
+Package pdftex.def Info: ./img/regfile_read_structural.png used on input line 3
+08.
+(pdftex.def)             Requested size: 455.5833pt x 178.90323pt.
+
+<./img/regfile_write_structural.png, id=98, 1836.50824pt x 950.84647pt>
+File: ./img/regfile_write_structural.png Graphic file (type png)
+
+<use ./img/regfile_write_structural.png>
+Package pdftex.def Info: ./img/regfile_write_structural.png used on input line 
+316.
+(pdftex.def)             Requested size: 422.38802pt x 218.69008pt.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[13 <./img/register_file.png> <./img/regfile_read_structural.png>]
+<./img/instruction_memory.png, id=102, 529.98pt x 255.07059pt>
+File: ./img/instruction_memory.png Graphic file (type png)
+
+<use ./img/instruction_memory.png>
+Package pdftex.def Info: ./img/instruction_memory.png used on input line 327.
+(pdftex.def)             Requested size: 158.99521pt x 76.52176pt.
+ [14 <./img/regfile_write_structural.png> <./img/instruction_memory.png>]
+<./img/data_memory.png, id=106, 562.57236pt x 367.01823pt>
+File: ./img/data_memory.png Graphic file (type png)
+
+<use ./img/data_memory.png>
+Package pdftex.def Info: ./img/data_memory.png used on input line 340.
+(pdftex.def)             Requested size: 168.773pt x 110.10631pt.
+ [15 <./img/data_memory.png>] [16
+
+]
+Chapter 4.
+<./img/control.png, id=113, 365.60118pt x 303.2506pt>
+File: ./img/control.png Graphic file (type png)
+ <use ./img/control.png>
+Package pdftex.def Info: ./img/control.png used on input line 356.
+(pdftex.def)             Requested size: 109.6812pt x 90.97588pt.
+
+[17 <./img/control.png>]
+<./img/alu_control.png, id=118, 386.85706pt x 144.54pt>
+File: ./img/alu_control.png Graphic file (type png)
+
+<use ./img/alu_control.png>
+Package pdftex.def Info: ./img/alu_control.png used on input line 396.
+(pdftex.def)             Requested size: 116.058pt x 43.36232pt.
+ [18 <./img/alu_control.png>]
+Chapter 5.
+<./img/mips.png, id=122, 474.7147pt x 649.01294pt>
+File: ./img/mips.png Graphic file (type png)
+ <use ./img/mips.png>
+Package pdftex.def Info: ./img/mips.png used on input line 407.
+(pdftex.def)             Requested size: 142.4155pt x 194.70538pt.
+
+<./img/top_level.png, id=123, 1220.08765pt x 463.37823pt>
+File: ./img/top_level.png Graphic file (type png)
+
+<use ./img/top_level.png>
+Package pdftex.def Info: ./img/top_level.png used on input line 413.
+(pdftex.def)             Requested size: 427.03708pt x 162.18481pt.
+ [19
+
+ <./img/mips.png> <./img/top_level.png>] [20
+
+]
+Chapter 6.
+[21] [22]
+*geometry* verbose mode - [ newgeometry ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: twoside 
+* h-part:(L,W,R)=(85.35826pt, 426.79135pt, 85.35826pt)
+* v-part:(T,H,B)=(8.5359pt, 827.97504pt, 8.5359pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=426.79135pt
+* \textheight=827.97504pt
+* \oddsidemargin=13.08827pt
+* \evensidemargin=13.08827pt
+* \topmargin=-135.63959pt
+* \headheight=15.0pt
+* \headsep=56.9055pt
+* \topskip=11.0pt
+* \footskip=42.67912pt
+* \marginparwidth=106.0pt
+* \marginparsep=7.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidetrue
+* \@mparswitchtrue
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+ [23
+
+
+] [24
+
+
+
+]
+Chapter 7.
+[25] (./Report.bbl [26
+
+]) [27] (./Report.aux) ) 
+Here is how much of TeX's memory you used:
+ 4583 strings out of 493316
+ 64301 string characters out of 6140414
+ 173232 words of memory out of 5000000
+ 7885 multiletter control sequences out of 15000+600000
+ 16257 words of font info for 62 fonts, out of 8000000 for 9000
+ 953 hyphenation exceptions out of 8191
+ 38i,15n,43p,506b,351s stack positions out of 5000i,500n,10000p,200000b,80000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc
+10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
+></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/
+share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/t
+exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/font
+s/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmsl10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
+msy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.p
+fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></u
+sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/shar
+e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb>
+Output written on Report.pdf (35 pages, 625893 bytes).
+PDF statistics:
+ 211 PDF objects out of 1000 (max. 8388607)
+ 132 compressed objects within 2 object streams
+ 0 named destinations out of 1000 (max. 500000)
+ 111 words of extra memory for PDF output out of 10000 (max. 10000000)
+

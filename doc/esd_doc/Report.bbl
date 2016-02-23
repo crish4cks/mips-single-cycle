@@ -1,0 +1,14 @@
+\begin{thebibliography}{1}
+
+\bibitem{ESD}
+Luca Geretti.
+\newblock Uniud esd.
+\newblock \url{https://bitbucket.org/uniud_esd/}, 2015.
+
+\bibitem{Hennessy-Patterson}
+David~A. Patterson and John~L. Hennessy.
+\newblock {\em Computer organization and Design: The Hardware/Software
+  Interface, 3rd Edition}.
+\newblock Morgan Kaufmann, 2006.
+
+\end{thebibliography}
