@@ -61,7 +61,7 @@ At this point in the current directory (~/mips-single-cycle/build) you will find
 
     ./tb_mux
 
-In order to execute the MIPS' simulation you must launch the corresponding testbench:
+In order to execute the MIPS simulation you must launch the corresponding testbench:
 
     ./tb_mips
 
