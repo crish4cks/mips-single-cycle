@@ -40,11 +40,11 @@ The first one corresponds to the 'stable' version but it could be not up to date
 
 Download the 'stable' version:
 
-    git clone https://curban1@bitbucket.org/curban1/mips-single-cycle.git
+    git clone https://crish4cks@bitbucket.org/curban1/mips-single-cycle.git
 
 Download the 'current' version:
 
-    git clone -b testing https://curban1@bitbucket.org/curban1/mips-single-cycle.git
+    git clone -b testing https://crish4cks@bitbucket.org/curban1/mips-single-cycle.git
 
 Build the sources:
     
