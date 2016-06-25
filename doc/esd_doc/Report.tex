@@ -50,7 +50,7 @@
 \noindent
 This report concerns the activity related to the Electronic Systems Design course (in italian, Progetto di Sistemi Elettronici).\\ 
 The purpouse of the course is to provide the right tools in order to acquire familiarity with the software design of a digital system.\\
-The work consists in the developement of digital components by using the SystemC library\footnote{\url{http://www.accellera.org/downloads/standards/systemc}}. The developement is split into several teams, each one having its own git repository. Each team corresponds to one person who works on one or more components and can cooperate with others.
+The work consists in the development of digital components by using the SystemC library\footnote{\url{http://www.accellera.org/downloads/standards/systemc}}. The development is split into several teams, each one having its own git repository. Each team corresponds to one person who works on one or more components and can cooperate with others.
 \end{abstract}
 
 \newpage
@@ -58,10 +58,10 @@ The work consists in the developement of digital components by using the SystemC
 \noindent
 In this report I will briefly describe all the work done for the project related to the Electronic Systems Design course~\cite{ESD}.\\
 In this specific case, my objective was to develope and simulate the MIPS Single-cycle architecture, which is a 32 bit architecture.\\
-The source code of the entire project can be found here: \url{https://bitbucket.org/curban1/mips-single-cycle}.\\
-In a first phase of the developement, I created a specific branch in order to write down the code for a valid test bench model applicable to all the components. The idea was to incorporate both simulation and CMake tests into an unique entity. A small problem I encountered during this stage was due to the fact that the SystemC scheduler calls all the processes at zero time regardless of any event.\\  
+The source code of the entire project can be found here: \url{https://bitbucket.org/crish4cks/mips-single-cycle}.\\
+In a first phase of the development, I created a specific branch in order to write down the code for a valid test bench model applicable to all the components. The idea was to incorporate both simulation and CMake tests into an unique entity. A small problem I encountered during this stage was due to the fact that the SystemC scheduler calls all the processes at zero time regardless of any event.\\  
 Afterwards, I continued the work by creating and testing, one by one, all the components on a testing branch and merging the results when I was sure that all worked fine. In this way I kept clean the master branch.\\
-During this central phase of the developement, I collaborated with Francesco Tumaini by trying to solve some of the issues he opened on his own repository. He also helped me to solve some issues.\\
+During this central phase of the development, I collaborated with Francesco Tumaini by trying to solve some of the issues he opened on his own repository. He also helped me to solve some issues.\\
 Towards the end, I opened a pair of issues, but these issues were mainly due to some errors into the connections between the components into the datapath and to the lack of a correct initialization for some components (in particular some multiplexers and the data memory).\\
 The next chapter of this report will show a brief description of the main features of the architecture.\\
 In the following chapters, instead, I will describe, also with the help of some UML diagrams, all the modules contained into the datapath and the control unit, showing also a simple top-level view of the design.\\
@@ -417,7 +417,7 @@ The alu\_control class is used to set the right values for the four control line
 
 \newpage
 \chapter{Tests}
-During the developement phase each component has been well tested. I've provided a test bench file for almost all the components, with also the tests for CMake\footnote{\url{https://cmake.org/}}.\\
+During the development phase each component has been well tested. I've provided a test bench file for almost all the components, with also the tests for CMake\footnote{\url{https://cmake.org/}}.\\
 The simulation part of each test bench file includes a "stimulus object" which provides some stimuli to send to the DUT (in SystemC we call it Module Under Test) and a "checker object" which reads the results from the output ports.
 
 \section*{A test for the whole architecture}
